@@ -1,0 +1,120 @@
+/**
+ * Tokens de diseño de Changing.
+ *
+ * Es la misma paleta del kiosko y del archivo colores.html: negro de fondo,
+ * degradado morado → rosa como acento. Aquí vive como variables CSS para que
+ * el tema se aplique igual en cualquier componente sin repetir valores.
+ */
+
+:root {
+  /* Base */
+  --c-black: #050505;
+  --c-black-soft: #0b0b0f;
+  --c-card: #121218;
+  --c-card-raised: #18181f;
+
+  /* Morados */
+  --c-purple-dark: #321e4e;
+  --c-purple: #6828ad;
+  --c-purple-light: #8a2be2;
+
+  /* Rosas */
+  --c-pink-dark: #e32493;
+  --c-pink: #fb5879;
+  --c-pink-light: #fb7682;
+
+  /* Texto */
+  --c-white: #ffffff;
+  --c-text: rgba(255, 255, 255, 0.78);
+  --c-text-soft: rgba(255, 255, 255, 0.56);
+  --c-text-muted: rgba(255, 255, 255, 0.38);
+  --c-text-faint: rgba(255, 255, 255, 0.2);
+
+  /* Superficies */
+  --c-surface: rgba(255, 255, 255, 0.05);
+  --c-surface-strong: rgba(255, 255, 255, 0.09);
+  --c-border: rgba(255, 255, 255, 0.1);
+  --c-border-soft: rgba(255, 255, 255, 0.06);
+
+  /* Estados */
+  --c-success: #3ddc97;
+  --c-success-soft: rgba(61, 220, 151, 0.14);
+  --c-warning: #ffb865;
+  --c-warning-soft: rgba(255, 184, 101, 0.14);
+  --c-danger: #ff5c7a;
+  --c-danger-soft: rgba(255, 92, 122, 0.14);
+
+  /* Degradado de marca */
+  --gradient-brand: linear-gradient(
+    90deg,
+    var(--c-purple) 0%,
+    var(--c-purple-light) 38%,
+    var(--c-pink-dark) 72%,
+    var(--c-pink-light) 100%
+  );
+
+  /* Radios */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  /* Sombras */
+  --shadow-sm: 0 2px 12px -6px rgba(0, 0, 0, 0.7);
+  --shadow-md: 0 24px 48px -28px rgba(0, 0, 0, 0.9);
+  --shadow-lg: 0 40px 80px -40px rgba(0, 0, 0, 0.95);
+
+  /* Tipografía */
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  color-scheme: dark;
+}
+
+/* Reset acotado: sólo lo necesario para controlar la caja y el fondo. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--c-black);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}

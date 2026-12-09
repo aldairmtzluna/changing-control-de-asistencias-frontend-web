@@ -1,0 +1,457 @@
+/* Reloj de conceptos: control de tiempo integrado al formulario. */
+
+.card {
+  --clock-accent: var(--c-purple);
+
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  background: var(--c-card);
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.card[data-accent='lunch'] {
+  --clock-accent: var(--c-pink);
+}
+
+.card[data-accent='return'] {
+  --clock-accent: var(--c-warning);
+}
+
+.card[data-accent='exit'] {
+  --clock-accent: var(--c-success);
+}
+
+.card[data-disabled='true'] {
+  opacity: 0.5;
+  filter: saturate(0.5);
+}
+
+.card:focus-within {
+  border-color: color-mix(in srgb, var(--clock-accent) 38%, var(--c-border));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--clock-accent) 8%, transparent);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 32px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--c-border-soft);
+}
+
+.iconWrap {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 1px solid color-mix(in srgb, var(--clock-accent) 23%, var(--c-border));
+  border-radius: 9px;
+  color: var(--clock-accent);
+  background: var(--c-surface);
+}
+
+.iconWrap svg {
+  width: 15px;
+  height: 15px;
+}
+
+.headText {
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.label {
+  display: block;
+  color: var(--c-text);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hint {
+  display: block;
+  margin-top: 2px;
+  color: var(--c-text-faint);
+  font-size: 9px;
+}
+
+.timeEditor {
+  order: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeField {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  width: 64px;
+  min-width: 0;
+}
+
+.timeLabel {
+  color: var(--c-text-muted);
+  font-family: var(--font-sans);
+  font-size: 7.5px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.timeInputGroup {
+  display: flex;
+  min-height: 35px;
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    background 0.16s ease;
+}
+
+.timeInputGroup:focus-within {
+  border-color: var(--clock-accent);
+  background: var(--c-surface-strong);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--clock-accent) 12%, transparent);
+}
+
+.timeInput {
+  width: 100%;
+  min-width: 0;
+  padding: 0 1px 0 4px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--c-text);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 34px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+}
+
+.timeInput::-webkit-inner-spin-button,
+.timeInput::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.timeInput:disabled {
+  cursor: not-allowed;
+}
+
+.spinButtons {
+  width: 19px;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  border-left: 1px solid var(--c-border-soft);
+  background: var(--c-surface-strong);
+}
+
+.spinButton {
+  width: 100%;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--c-text-muted);
+  transition:
+    background 0.14s ease,
+    color 0.14s ease;
+}
+
+.spinButton:first-child {
+  border-bottom: 1px solid var(--c-border-soft);
+}
+
+.spinButton:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--clock-accent) 12%, transparent);
+  color: var(--c-text);
+}
+
+.spinButton:active:not(:disabled) {
+  background: color-mix(in srgb, var(--clock-accent) 20%, transparent);
+}
+
+.spinButton:focus-visible {
+  outline: 1px solid var(--clock-accent);
+  outline-offset: -1px;
+}
+
+.spinButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.timeColon {
+  padding-bottom: 8px;
+  color: var(--c-text-muted);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+}
+
+.face {
+  position: relative;
+  order: 2;
+  width: min(118px, 100%);
+  aspect-ratio: 1;
+  margin: 14px auto 10px;
+  border: 1px solid var(--c-border);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 42%, var(--c-surface-strong) 0%, var(--c-surface) 68%),
+    var(--c-surface);
+  box-shadow:
+    inset 0 0 0 5px color-mix(in srgb, var(--c-border-soft) 75%, transparent),
+    0 8px 18px -18px rgba(0, 0, 0, 0.35);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.face:focus-visible {
+  outline: 2px solid var(--clock-accent);
+  outline-offset: 3px;
+}
+
+.faceDragging,
+.face:active {
+  cursor: grabbing;
+  border-color: color-mix(in srgb, var(--clock-accent) 55%, var(--c-border));
+  box-shadow:
+    inset 0 0 0 5px color-mix(in srgb, var(--clock-accent) 8%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--clock-accent) 9%, transparent);
+}
+
+.faceMinute {
+  border-color: color-mix(in srgb, var(--clock-accent) 40%, var(--c-border));
+}
+
+.ticks {
+  position: absolute;
+  inset: 0;
+}
+
+.tickRotator {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.tickMinor,
+.tickMajor {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  display: block;
+  border-radius: var(--r-pill);
+  transform: translateX(-50%);
+}
+
+.tickMinor {
+  width: 1px;
+  height: 3px;
+  background: color-mix(in srgb, var(--c-text-faint) 32%, transparent);
+}
+
+.tickMajor {
+  width: 1.5px;
+  height: 6px;
+  background: color-mix(in srgb, var(--c-text-muted) 62%, transparent);
+}
+
+.innerRing {
+  position: absolute;
+  inset: 23%;
+  pointer-events: none;
+  border: 1px solid var(--c-border-soft);
+  border-radius: 50%;
+}
+
+.numerals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.numerals span {
+  position: absolute;
+  color: var(--c-text-muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.numeral12 {
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.numeral3 {
+  top: 50%;
+  right: 11px;
+  transform: translateY(-50%);
+}
+
+.numeral6 {
+  bottom: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.numeral9 {
+  top: 50%;
+  left: 11px;
+  transform: translateY(-50%);
+}
+
+.hourHand,
+.minuteHand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  border-radius: var(--r-pill);
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.faceDragging .hourHand,
+.faceDragging .minuteHand {
+  transition-duration: 0.03s;
+}
+
+.hourHand {
+  width: 3px;
+  height: 25%;
+  background: var(--clock-accent);
+}
+
+.minuteHand {
+  width: 2px;
+  height: 34%;
+  background: var(--c-text-muted);
+}
+
+.pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+  border-radius: 50%;
+  background: var(--clock-accent);
+  box-shadow: 0 0 0 3px var(--c-surface);
+  transform: translate(-50%, -50%);
+}
+
+.controls {
+  order: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.modeSwitch,
+.periodSwitch {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+}
+
+.modeActive,
+.modeIdle,
+.periodActive,
+.periodIdle {
+  min-height: 24px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--r-pill);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 8.5px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
+}
+
+.periodActive,
+.periodIdle {
+  padding: 0 6px;
+}
+
+.modeActive,
+.periodActive {
+  color: var(--c-white);
+  background: color-mix(in srgb, var(--clock-accent) 18%, var(--c-surface-strong));
+}
+
+.modeIdle,
+.periodIdle {
+  color: var(--c-text-muted);
+}
+
+.modeIdle:hover,
+.periodIdle:hover {
+  color: var(--c-text);
+}
+
+.modeActive:disabled,
+.modeIdle:disabled,
+.periodActive:disabled,
+.periodIdle:disabled {
+  cursor: not-allowed;
+}
+
+@media (max-width: 560px) {
+  .face {
+    width: min(112px, 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hourHand,
+  .minuteHand {
+    transition-duration: 0.01ms;
+  }
+}

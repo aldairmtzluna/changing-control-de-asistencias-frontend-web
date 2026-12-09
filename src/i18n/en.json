@@ -1,0 +1,901 @@
+{
+  "app": {
+    "name": "Changing",
+    "tagline": "Attendance control"
+  },
+  "admin": {
+    "shell": {
+      "admin": "Administration",
+      "workspace": "Administrative workspace",
+      "workspace_text": "Manage your organization with the best experience.",
+      "connected": "System running",
+      "module": "Administrative module"
+    },
+    "nav": {
+      "label": "Administrative modules",
+      "open_menu": "Open module menu",
+      "dashboard": "Dashboard",
+      "employees": "Employees",
+      "schedules": "Schedules",
+      "attendance": "Attendance",
+      "roles": "Roles",
+      "departments": "Departments",
+      "positions": "Positions",
+      "users": "Users",
+      "kiosks": "Kiosks",
+      "notifications": "Notifications",
+      "codeHistory": "Code history",
+      "badgeEvents": "Badge events",
+      "groups": {
+        "principal": "Main",
+        "administration": "Administration",
+        "operation": "Operations",
+        "audit": "Audit"
+      },
+      "superadmin": "Super administrator"
+    },
+    "modules": {
+      "title": "Administrative modules",
+      "subtitle": "Select a module to manage your organization",
+      "dashboard": {
+        "description": "Daily summary and access to every module."
+      },
+      "employees": {
+        "description": "Hiring, status, schedules, attendance and badges."
+      },
+      "schedules": {
+        "title": "Schedules",
+        "subtitle": "Manage shifts, tolerances and check-in concepts for each employee.",
+        "description": "Shifts, tolerances and concept clock."
+      },
+      "attendance": {
+        "title": "Attendance",
+        "subtitle": "Review attendance history and download reports by day, fortnight, or month.",
+        "description": "Attendance history and Excel reports."
+      },
+      "roles": {
+        "title": "Roles",
+        "subtitle": "Define the access profiles assigned to system users.",
+        "description": "Access profiles and permissions."
+      },
+      "departments": {
+        "title": "Departments",
+        "subtitle": "Organize the company's areas and internal structure.",
+        "description": "Areas and company structure."
+      },
+      "positions": {
+        "title": "Positions",
+        "subtitle": "Manage job positions and the department they belong to.",
+        "description": "Job positions by department."
+      },
+      "users": {
+        "title": "Users",
+        "subtitle": "Manage administrative accounts, their roles and access passwords.",
+        "description": "Administrative accounts and passwords."
+      },
+      "kiosks": {
+        "title": "Kiosks",
+        "subtitle": "Register the devices authorized to capture attendance.",
+        "description": "Attendance capture devices."
+      },
+      "notifications": {
+        "title": "Notifications",
+        "subtitle": "Send and manage notices addressed to system users.",
+        "description": "Notices and messages for users."
+      },
+      "codeHistory": {
+        "title": "Code history",
+        "subtitle": "Audit badge QR code issuance and replacements.",
+        "description": "Audit of issued QR codes."
+      },
+      "badgeEvents": {
+        "title": "Badge events",
+        "subtitle": "Review the traceability of badge issuance, loss and replacement.",
+        "description": "Issuance and replacement traceability."
+      },
+      "superadmin": {
+        "title": "Module control",
+        "subtitle": "Turn administrative panel modules on or off.",
+        "description": "Panel modules and access."
+      }
+    },
+    "actions": {
+      "new": "New record",
+      "view": "View details",
+      "edit": "Edit",
+      "deactivate": "Deactivate",
+      "restore": "Reactivate",
+      "purge": "Delete permanently",
+      "retry": "Retry",
+      "close": "Close",
+      "cancel": "Cancel",
+      "save": "Save",
+      "save_changes": "Save changes",
+      "create": "Create",
+      "saving": "Saving…"
+    },
+    "tabs": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "all_records": "All records"
+    },
+    "search": {
+      "label": "Search records",
+      "placeholder": "Search in {module}…",
+      "schedule_placeholder": "Search schedule by name…"
+    },
+    "table": {
+      "actions": "Actions",
+      "count": "{count} records"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "lost_inactive": "Lost, inactive"
+    },
+    "loading": "Loading information…",
+    "empty": {
+      "title": "No records",
+      "hint": "Create the first record or adjust your search."
+    },
+    "errors": {
+      "title": "The action could not be completed",
+      "generic": "An unexpected error occurred. Please try again.",
+      "load": "The module information could not be loaded.",
+      "network": "Could not connect to the server. Check your connection.",
+      "duplicate": "A record with that information already exists.",
+      "related": "The action cannot be completed because this record is related to other data.",
+      "validation": "Review the entered information and try again.",
+      "not_found": "The record no longer exists or was deleted."
+    },
+    "form": {
+      "create_title": "New record in {module}",
+      "edit_title": "Edit record in {module}",
+      "create_subtitle": "Complete the information to create the record.",
+      "new_item": "new record",
+      "required": "This field is required",
+      "select_placeholder": "Select an option",
+      "email_invalid": "Enter a valid email address",
+      "phone_invalid": "Enter a valid phone number",
+      "url_invalid": "Enter a valid URL",
+      "too_long": "Up to {max} characters",
+      "password_short": "Password must be at least 8 characters"
+    },
+    "help": {
+      "password_edit": "Leave it blank to keep the current password."
+    },
+    "confirm": {
+      "create_title": "Create record in {module}?",
+      "create_text": "A new record will be added to {module}. Do you want to continue?",
+      "update_title": "Save changes to {name}?",
+      "update_text": "The {module} record named {name} will be updated.",
+      "delete_title": "Deactivate {name}?",
+      "delete_text": "The {module} record named {name} will move to inactive and can be restored later.",
+      "restore_title": "Reactivate {name}?",
+      "restore_text": "The {module} record will become active again.",
+      "purge_title": "Permanently delete {name}?",
+      "purge_text": "This action will permanently delete the {module} record. It cannot be undone."
+    },
+    "success": {
+      "created_title": "Record created",
+      "created_text": "The new {module} record was saved successfully.",
+      "updated_title": "Changes saved",
+      "updated_text": "{name}'s information was updated successfully.",
+      "deactivated_title": "Record deactivated",
+      "deactivated_text": "{name} was moved to inactive.",
+      "restored_title": "Record reactivated",
+      "restored_text": "{name} is active again.",
+      "purged_title": "Record deleted",
+      "purged_text": "{name} was permanently deleted."
+    },
+    "detail": {
+      "title": "{module} details"
+    },
+    "fields": {
+      "name": "Name",
+      "slug": "Identifier",
+      "description": "Description",
+      "code": "Code",
+      "department": "Department",
+      "role": "Role",
+      "first_name": "First name(s)",
+      "last_name": "Last name",
+      "user": "User",
+      "username": "Username",
+      "email": "Email address",
+      "phone": "Phone",
+      "photo_url": "Photo URL",
+      "password": "Password",
+      "status": "Status",
+      "location": "Location",
+      "device_id": "Device ID",
+      "last_seen": "Last connection",
+      "last_login": "Last login",
+      "title": "Title",
+      "body": "Message",
+      "type": "Type",
+      "read_at": "Read at",
+      "employee": "Employee",
+      "movement": "Movement",
+      "check_status": "Check-in status",
+      "checked_at": "Date and time",
+      "kiosk": "Kiosk",
+      "schedule": "Schedule",
+      "origin": "Origin",
+      "notes": "Notes",
+      "employee_code": "Badge code",
+      "reason": "Reason",
+      "replaced_by": "Replaced by",
+      "event_type": "Event",
+      "previous_code": "Previous code",
+      "created_at": "Created at",
+      "date": "Date",
+      "concepts": "Concepts",
+      "tolerance": "Tolerance",
+      "effective": "Effective period",
+      "called_employees": "Called employees"
+    },
+    "placeholders": {
+      "slug": "e.g. administrator",
+      "code": "e.g. HR",
+      "notification_type": "e.g. system"
+    },
+    "values": {
+      "pending": "Pending",
+      "movement": {
+        "entrada": "Check-in",
+        "salida": "Check-out",
+        "salida_comida": "Lunch out",
+        "regreso_comida": "Lunch return"
+      },
+      "checkStatus": {
+        "on_time": "On time",
+        "late": "Late",
+        "absence": "Absence",
+        "early_leave": "Early leave",
+        "outside_window": "Outside window"
+      },
+      "origin": {
+        "kiosk": "Kiosk",
+        "web": "Web",
+        "manual": "Manual",
+        "api": "API"
+      },
+      "codeReason": {
+        "initial": "Initial",
+        "issued": "Issued",
+        "replaced": "Replaced",
+        "lost": "Lost",
+        "gafete extraviado": "Badge lost"
+      },
+      "badgeEvent": {
+        "issued": "First issue",
+        "reported_lost": "Reported",
+        "replaced": "Replaced",
+        "scanned": "Scanned"
+      }
+    }
+  },
+  "login": {
+    "title": "Sign in",
+    "subtitle": "Access with your username or email to manage attendance, schedules and staff.",
+    "identifier_label": "Username or email",
+    "identifier_placeholder": "username or name@company.com",
+    "password_label": "Password",
+    "password_placeholder": "Your password",
+    "submit": "Sign in",
+    "submitting": "Checking…",
+    "show_password": "Show password",
+    "hide_password": "Hide password",
+    "required_field": "This field is required",
+    "errors": {
+      "email_required": "Email is required.",
+      "password_required": "Password is required.",
+      "both_required": "Please enter your username or email and password.",
+      "email_invalid_format": "The username or email address is not valid.",
+      "email_not_found": "The username or email address is incorrect.",
+      "identifier_not_found": "The username or email address is incorrect.",
+      "password_incorrect": "The password is incorrect.",
+      "credentials_invalid": "The email and password are incorrect.",
+      "user_inactive": "Your user is disabled. Contact Human Resources.",
+      "network": "Could not reach the server. Check your connection.",
+      "unexpected": "An unexpected error occurred. Please try again."
+    },
+    "alerts": {
+      "both_missing_title": "Missing information",
+      "both_missing_text": "Please enter your username or email and password before continuing.",
+      "email_incorrect_title": "Incorrect username or email",
+      "email_incorrect_text": "We could not find an account with that username or email. Check it and try again.",
+      "password_incorrect_title": "Incorrect password",
+      "password_incorrect_text": "That password does not match the username or email. Try again.",
+      "credentials_invalid_title": "Incorrect details",
+      "credentials_invalid_text": "The username or email and password are incorrect.",
+      "inactive_title": "User disabled",
+      "inactive_text": "Your account is disabled. Contact Human Resources to restore it.",
+      "network_title": "No connection",
+      "network_text": "Could not reach the server. Check your network and try again.",
+      "success_title": "Welcome",
+      "success_text": "Credentials verified. Loading your dashboard…",
+      "error_generic_title": "Could not sign in",
+      "error_generic_text": "Something went wrong while signing in. Please try again."
+    }
+  },
+  "alert": {
+    "accept": "Accept",
+    "cancel": "Cancel",
+    "close": "Close alert"
+  },
+  "home": {
+    "greeting": "Hello, {name}",
+    "subtitle": "Here is the status of your staff today.",
+    "logout": "Sign out",
+    "loading": "Loading dashboard…",
+    "role_admin": "Administrator",
+    "role_supervisor": "Supervisor",
+    "role_employee": "Employee",
+    "cards": {
+      "employees": "Active employees",
+      "present": "Present today",
+      "late": "Late arrivals",
+      "kiosks": "Kiosks online"
+    },
+    "sections": {
+      "today": "Today's attendance",
+      "upcoming": "Coming next"
+    },
+    "table": {
+      "employee": "Employee",
+      "area": "Area",
+      "check_in": "Check in",
+      "check_out": "Check out",
+      "status": "Status",
+      "empty": "No check-ins recorded today yet."
+    },
+    "status": {
+      "in": "In",
+      "late": "Late",
+      "lunch": "On lunch",
+      "out": "Out",
+      "absent": "No record"
+    },
+    "placeholder": {
+      "title": "Dashboard under construction",
+      "text": "The employees, schedules, incidents and reports modules arrive in the next deliveries."
+    },
+    "role_superadmin": "Super administrator"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "employees": "Employees",
+    "schedules": "Schedules",
+    "attendance": "Attendance",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "common": {
+    "language": "Language",
+    "spanish": "Spanish",
+    "english": "English",
+    "close": "Close",
+    "search_select": {
+      "search": "Search...",
+      "placeholder": "Select an option",
+      "no_results": "No results found.",
+      "no_options": "No options available."
+    }
+  },
+  "session": {
+    "expired_title": "Session ended",
+    "expired_text": "Your session expired for security. Please sign in again to continue.",
+    "remaining_label": "Session active for {time}"
+  },
+  "logout": {
+    "confirm_title": "Sign out?",
+    "confirm_text": "Your session will close and you will need to enter your credentials again.",
+    "accept": "Sign out",
+    "cancel": "Stay here"
+  },
+  "clock": {
+    "hour": "Hour",
+    "minute": "Min",
+    "increase_hour": "Increase hour",
+    "decrease_hour": "Decrease hour",
+    "increase_minute": "Increase minute",
+    "decrease_minute": "Decrease minute"
+  },
+  "employees": {
+    "title": "Employees",
+    "subtitle": "Manage your staff, their schedules and attendance.",
+    "back_home": "Back to dashboard",
+    "new_employee": "New employee",
+    "search_placeholder": "Search by name, number, email or position…",
+    "loading": "Loading employees…",
+    "tabs": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "empty": {
+      "active": "There are no active employees for this filter.",
+      "inactive": "There are no inactive employees right now."
+    },
+    "table": {
+      "number": "Employee no.",
+      "name": "First name(s)",
+      "last_name": "Last name",
+      "email": "Email",
+      "phone": "Phone",
+      "position": "Position",
+      "actions": "Actions",
+      "sort_by": "Sort by {column}"
+    },
+    "no_value": "—",
+    "actions": {
+      "edit": "Edit employee",
+      "delete": "Deactivate employee",
+      "more": "More actions",
+      "view": "View details",
+      "schedules": "Schedules",
+      "attendance": "Daily attendance",
+      "history": "History",
+      "qr": "QR code",
+      "reactivate": "Reactivate employee",
+      "purge": "Permanently delete"
+    },
+    "menu": {
+      "label": "More actions for {name}"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "detail": {
+      "title": "Employee details",
+      "subtitle": "Full information for {name}",
+      "employee_number": "Employee no.",
+      "rfc": "RFC",
+      "curp": "CURP",
+      "email": "Email address",
+      "phone": "Phone",
+      "position": "Position",
+      "department": "Department",
+      "supervisor": "Supervisor",
+      "hire_date": "Hire date",
+      "created_at": "Added to the system",
+      "badge": "Badge",
+      "badge_pending": "Not issued",
+      "badge_active": "Active",
+      "badge_lost": "Reported as lost",
+      "no_supervisor": "No supervisor",
+      "close": "Close"
+    },
+    "form": {
+      "create_title": "New employee",
+      "edit_title": "Edit employee",
+      "create_subtitle": "Enter the information to register the employee.",
+      "edit_subtitle": "Update {name}'s information.",
+      "employee_number": "Employee no.",
+      "first_name": "First name(s)",
+      "last_name": "Last name",
+      "rfc": "RFC",
+      "rfc_placeholder": "E.g. ABCD010101XXX",
+      "curp": "CURP",
+      "curp_placeholder": "E.g. ABCD010101HDFRRN01",
+      "email": "Email address",
+      "phone": "Phone (optional)",
+      "position": "Position",
+      "position_placeholder": "Select a position",
+      "hire_date": "Hire date (optional)",
+      "cancel": "Cancel",
+      "save": "Save employee",
+      "saving": "Saving…",
+      "required": "This field is required",
+      "rfc_required": "RFC is required",
+      "rfc_invalid": "Enter a valid RFC",
+      "curp_required": "CURP is required",
+      "curp_invalid": "CURP must be 18 alphanumeric characters",
+      "email_invalid": "Enter a valid email address",
+      "phone_invalid": "Enter a valid phone number",
+      "position_required": "Select a position",
+      "number_too_long": "Up to 30 characters",
+      "name_too_long": "Up to 80 characters"
+    },
+    "confirm": {
+      "deactivate_title": "Deactivate {name}?",
+      "deactivate_text": "The employee will move to the inactive list and will no longer be able to check in. You can reactivate them later.",
+      "deactivate_accept": "Deactivate",
+      "purge_title": "Permanently delete {name}?",
+      "purge_text": "Their schedules, attendance and badge history will be erased. This action cannot be undone.",
+      "purge_accept": "Permanently delete",
+      "reactivate_title": "Reactivate {name}?",
+      "reactivate_text": "They will return to the active list and will be able to check in and use all services again.",
+      "reactivate_accept": "Reactivate",
+      "create_title": "Register this employee?",
+      "create_text": "{name} will be registered and their badge code will be generated.",
+      "create_accept": "Register employee",
+      "update_title": "Save changes?",
+      "update_text": "{name}'s information will be updated.",
+      "update_accept": "Save changes",
+      "schedule_save_title": "Save this schedule?",
+      "schedule_save_text": "It will be assigned to {name} with all four concepts and the selected tolerance.",
+      "schedule_save_accept": "Save schedule",
+      "schedule_delete_title": "Deactivate this schedule?",
+      "schedule_delete_text": "The schedule will no longer be active for {name}.",
+      "schedule_delete_accept": "Deactivate schedule"
+    },
+    "success": {
+      "created_title": "Employee registered",
+      "created_text": "{name} was added successfully.",
+      "updated_title": "Changes saved",
+      "updated_text": "The information was updated successfully.",
+      "deactivated_title": "Employee deactivated",
+      "deactivated_text": "{name} is now in the inactive list.",
+      "reactivated_title": "Employee reactivated",
+      "reactivated_text": "{name} is active again.",
+      "purged_title": "Employee deleted",
+      "purged_text": "The record was permanently deleted.",
+      "schedule_saved_title": "Schedule saved",
+      "schedule_saved_text": "{name}'s schedule was saved successfully.",
+      "schedule_deleted_title": "Schedule deactivated",
+      "schedule_deleted_text": "The schedule is no longer active."
+    },
+    "errors": {
+      "title": "Could not complete the action",
+      "text": "Something went wrong while processing the request. Please try again.",
+      "employee_number_duplicate": "An employee with that number already exists.",
+      "position_not_found": "The position is no longer available.",
+      "inactive": "The employee is inactive. Reactivate them to continue.",
+      "unknown": "An unexpected error occurred. Please try again."
+    },
+    "schedules": {
+      "title": "Schedules for {name}",
+      "subtitle": "Assign schedules by concept and set the tolerance.",
+      "new": "New schedule",
+      "edit": "Edit",
+      "delete": "Deactivate",
+      "empty": "This employee has no schedules assigned yet.",
+      "current": "Assigned schedules",
+      "current_hint": "The most recent schedule is used to evaluate check-ins.",
+      "effective": "Effective period",
+      "from": "From {date}",
+      "to": "Until {date}",
+      "open": "No end date",
+      "tolerance": "Tolerance",
+      "minutes": "{count} min",
+      "concepts": "Schedule concepts",
+      "entry": "Check-in",
+      "lunch_start": "Lunch out",
+      "lunch_end": "Lunch return",
+      "exit": "Check-out",
+      "name": "Schedule name",
+      "name_placeholder": "General shift",
+      "effective_from": "Start date",
+      "effective_to": "End date (optional)",
+      "include_lunch": "Include lunch schedule",
+      "save": "Save schedule",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "close": "Close",
+      "edit_subtitle": "Adjust the concepts and tolerance for this schedule.",
+      "validation": {
+        "name_required": "Enter a schedule name",
+        "date_required": "Select a start date",
+        "date_invalid": "The end date cannot be before the start date",
+        "tolerance_invalid": "Tolerance must be between 0 and 120 minutes",
+        "times_invalid": "Check-out must be different from check-in",
+        "lunch_invalid": "The lunch schedule is not valid",
+        "calls_required": "Add at least one employee as a call."
+      },
+      "clock_hint": "Tap or drag the dial",
+      "tolerance_label": "Tolerance (minutes)",
+      "lunch_minutes": "Lunch duration: {count} min",
+      "calls": "Called employees",
+      "calls_hint": "Employees assigned to this schedule. An employee can have more than one schedule if the times do not overlap.",
+      "calls_count": "{count} called employees",
+      "call_placeholder": "Select an employee to call",
+      "search_employee": "Search employee...",
+      "no_call_candidates": "No employees are available to add.",
+      "add_call": "Add called employee",
+      "remove_call": "Remove called employee",
+      "calls_empty": "No employees are called to this schedule yet.",
+      "replace_call": "Replace",
+      "replacing": "Replacing…",
+      "current_call": "Current called employee",
+      "replacement_employee": "Replacement employee",
+      "replacement_placeholder": "Select the employee who will cover the call",
+      "no_replacement_candidates": "No employees are available to cover this call.",
+      "replace_hint": "The replacement employee cannot have another call in this same schedule or another overlapping schedule.",
+      "replace_confirm_title": "Replace {current} with {replacement}?",
+      "replace_confirm_text": "The call will change employees. The replacement must not have another call in this schedule or overlapping schedules.",
+      "replace_confirm_accept": "Replace call",
+      "replace_success_title": "Call replaced",
+      "replace_success_text": "{current} was replaced by {replacement}."
+    },
+    "attendance": {
+      "title": "Daily attendance",
+      "subtitle": "{name}'s movements in real time.",
+      "live": "Live",
+      "reconnecting": "Reconnecting…",
+      "today": "Today",
+      "prev_day": "Previous day",
+      "next_day": "Next day",
+      "summary_total": "Movements",
+      "summary_on_time": "On time",
+      "summary_late": "Late",
+      "summary_incidences": "Incidents",
+      "empty": "No movements recorded for this day yet.",
+      "movement": "Concept",
+      "time": "Time",
+      "status": "Status",
+      "kiosk": "Kiosk",
+      "origin": "Origin",
+      "notes": "Notes",
+      "close": "Close",
+      "check_status": {
+        "on_time": "On time",
+        "late": "Late",
+        "early_leave": "Early leave",
+        "outside_window": "Outside window",
+        "manual": "Manual"
+      },
+      "movement_labels": {
+        "entrada": "Check-in",
+        "salida_comida": "Lunch out",
+        "regreso_comida": "Lunch return",
+        "salida": "Check-out"
+      },
+      "origin_labels": {
+        "kiosk": "Kiosk",
+        "supervisor": "Supervisor"
+      },
+      "new_movement": "New movement recorded",
+      "date_label": "Selected day",
+      "scheduled": "Schedule: {name}",
+      "no_schedule": "No schedule assigned"
+    },
+    "history": {
+      "title": "History for {name}",
+      "subtitle": "Calendar of movements by day.",
+      "prev_month": "Previous month",
+      "next_month": "Next month",
+      "today": "Current month",
+      "legend": {
+        "on_time": "On time",
+        "late": "Late",
+        "incidence": "Absence / incident",
+        "empty": "No movements"
+      },
+      "day_movements": "{count} movements",
+      "no_records": "No records",
+      "close": "Close",
+      "movement_detail": "Movement details",
+      "movement_subtitle": "{date} · {time}",
+      "fields": {
+        "date": "Date",
+        "time": "Time",
+        "movement": "Concept",
+        "status": "Status",
+        "kiosk": "Kiosk",
+        "origin": "Origin",
+        "schedule": "Schedule",
+        "tolerance": "Tolerance",
+        "notes": "Notes",
+        "no_notes": "No notes"
+      },
+      "loading": "Loading history…",
+      "summary": "{count} movements this month"
+    },
+    "badge": {
+      "title": "QR code for {name}",
+      "subtitle": "Manage the badge and its printing.",
+      "status_label": "Badge status",
+      "status": {
+        "pending": "First QR pending",
+        "active": "Badge active",
+        "lost": "Reported as lost"
+      },
+      "code": "Badge code",
+      "employee_number": "Employee no.",
+      "issue_count": "Issues",
+      "last_issued": "Last issue",
+      "reported_lost": "Reported as lost on",
+      "never": "—",
+      "first_issue": "Generate first QR",
+      "report_lost": "Report as lost",
+      "replace": "Update QR",
+      "print_pdf": "Print / Save PDF",
+      "close": "Close",
+      "need_lost": "You must report the badge as lost before updating the QR.",
+      "qr_alt": "{name}'s QR code",
+      "loading_qr": "Generating QR preview…",
+      "events_title": "Badge history",
+      "no_events": "There are no badge events yet.",
+      "event_labels": {
+        "issued": "First QR issued",
+        "reported_lost": "Badge reported as lost",
+        "replaced": "QR replaced"
+      },
+      "confirm_issue_title": "Generate the first QR?",
+      "confirm_issue_text": "The first badge for {name} will be issued and ready to print.",
+      "confirm_issue_accept": "Generate QR",
+      "confirm_lost_title": "Report the badge as lost?",
+      "confirm_lost_text": "{name}'s current badge will be marked as lost. You can update the QR afterwards.",
+      "confirm_lost_accept": "Report as lost",
+      "confirm_replace_title": "Update the QR code?",
+      "confirm_replace_text": "The previous code will be invalidated and a new one will be generated for {name}.",
+      "confirm_replace_accept": "Update QR",
+      "success_issue_title": "First QR generated",
+      "success_issue_text": "The badge is ready to print.",
+      "success_lost_title": "Badge reported",
+      "success_lost_text": "You can now update the QR code.",
+      "success_replace_title": "QR updated",
+      "success_replace_text": "The previous code no longer works.",
+      "print_title": "{name}'s badge",
+      "print_subtitle": "Attendance control",
+      "print_credential": "Identification badge",
+      "print_valid": "Personal and non-transferable document",
+      "print_footer": "Document generated by Changing",
+      "print_blocked": "The browser blocked the print window. Allow pop-ups and try again."
+    },
+    "import": {
+      "button": "Bulk import",
+      "title": "Bulk employee import",
+      "subtitle": "Upload the Excel template to register several employees with their QR activated.",
+      "template_title": "Official template",
+      "template_hint": "Download the template, enter one employee per row and upload it again.",
+      "download_template": "Download Excel template",
+      "downloading": "Downloading…",
+      "drop_title": "Select or drag your Excel file",
+      "drop_hint": ".xlsx format · up to {max} employees · 10 MB",
+      "choose_file": "Select file",
+      "remove_file": "Remove file",
+      "file_required": "Select an Excel file before continuing.",
+      "file_type": "The file must have .xlsx extension.",
+      "submit": "Import employees",
+      "submitting": "Importing…",
+      "confirm_title": "Import employees from {filename}?",
+      "confirm_text": "The employees in the file will be created, their code will be generated and their QR will be activated automatically. If there are errors, no rows will be imported.",
+      "confirm_accept": "Import",
+      "success_title": "Import completed",
+      "success_text": "{count} employees were imported and their QR codes are active.",
+      "error_title": "The import could not be completed",
+      "rows_title": "Errors found:",
+      "row_label": "Row {row}",
+      "network": "Could not connect to the server. Check your connection.",
+      "template_error": "The template could not be downloaded. Try again.",
+      "cancel": "Cancel",
+      "file_too_large": "The file exceeds the maximum allowed size (10 MB).",
+      "same_column": "All errors are in column {column} ({field}).",
+      "table_row": "Row",
+      "table_cell": "Cell",
+      "table_column": "Column",
+      "table_error": "Error",
+      "fields": {
+        "employeeNumber": "Employee number",
+        "firstName": "First name",
+        "lastName": "Last name",
+        "rfc": "RFC",
+        "curp": "CURP",
+        "hireDate": "Hire date"
+      },
+      "cells_summary": "Cells with errors: {cells}."
+    },
+    "qr_print": {
+      "button": "Print Codes",
+      "title": "Print QR codes",
+      "subtitle": "Select the employees whose codes you want to print.",
+      "available_title": "Available employees",
+      "selected_title": "Selected employees",
+      "search_placeholder": "Search by name or employee number...",
+      "select_all": "Select all",
+      "clear_selection": "Clear selection",
+      "selected_count": "{count} selected",
+      "employee_number": "Employee no.",
+      "employee_name": "Full name",
+      "remove": "Remove",
+      "generate": "Generate PDF",
+      "generating": "Generating PDF…",
+      "progress": "Generating codes {done} of {total}…",
+      "page_size": "Page size",
+      "letter": "Letter",
+      "a4": "A4",
+      "success_title": "PDF generated",
+      "success_text": "The PDF with {count} QR codes was downloaded.",
+      "error_title": "The PDF could not be generated",
+      "error_text": "An error occurred while generating the QR codes. Try again.",
+      "load_error": "Employees could not be loaded.",
+      "retry": "Retry",
+      "loading": "Loading employees…",
+      "empty_available": "No employees match the search.",
+      "empty_selected": "You have not selected any employees yet.",
+      "select_employee": "Select {name}",
+      "remove_employee": "Remove {name}"
+    }
+  },
+  "theme": {
+    "label": "Change theme",
+    "dark": "Dark theme",
+    "light": "Light theme"
+  },
+  "table": {
+    "pagination": {
+      "showing": "Showing {from}–{to} of {total}",
+      "label": "Table pagination",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {page}"
+    }
+  },
+  "attendance_report": {
+    "button": "Generate report",
+    "title": "Attendance report",
+    "subtitle": "Choose the period you want to download in Excel.",
+    "period_type": "Report type",
+    "day": "Day",
+    "fortnight": "Fortnight",
+    "month": "Month",
+    "day_label": "Report day",
+    "month_label": "Month",
+    "fortnight_label": "Fortnight",
+    "first_half": "First fortnight (1 to 15)",
+    "second_half": "Second fortnight (16 to last day)",
+    "range_label": "Day range",
+    "range_hint": "You can adjust the days within the selected fortnight or month.",
+    "from": "From",
+    "to": "To",
+    "summary_day": "Attendance records from {date} will be included.",
+    "summary_range": "Attendance records from {from} to {to} will be included.",
+    "report_hint": "The file includes attendance detail and a summary by employee.",
+    "generating": "Generating Excel…",
+    "generate": "Generate Excel",
+    "success_title": "Report generated",
+    "success_text": "The file was downloaded successfully.",
+    "error_title": "Could not generate the report",
+    "error_text": "An error occurred while generating the file. Please try again.",
+    "validation": {
+      "date_required": "Select a day for the report.",
+      "month_required": "Select a month.",
+      "range_required": "Select the day range.",
+      "range_invalid": "The end date cannot be earlier than the start date.",
+      "range_outside": "The range must be within the selected period."
+    }
+  },
+  "superadmin": {
+    "eyebrow": "Super administrator mode",
+    "title": "Module control",
+    "subtitle": "Decide which modules are available to other roles.",
+    "badge": "Super administrators only",
+    "warning_title": "Important",
+    "warning_text": "When a module is turned off, other roles will no longer see it and will not be able to open it by URL. You will still see it and can turn it back on whenever you want.",
+    "active_count": "{active} of {total} modules active",
+    "status_on": "On",
+    "status_off": "Off",
+    "turn_on": "Turn on",
+    "turn_off": "Turn off",
+    "confirm_off_title": "Turn off {module}?",
+    "confirm_off_text": "Other roles will no longer see this module and will not be able to open it by URL. You will still have access and can turn it back on.",
+    "confirm_off_accept": "Turn off module",
+    "confirm_on_title": "Turn on {module}?",
+    "confirm_on_text": "The module will be available again to roles that access the panel.",
+    "confirm_on_accept": "Turn on module",
+    "success_off_title": "Module turned off",
+    "success_off_text": "{module} is no longer visible to other roles.",
+    "success_on_title": "Module turned on",
+    "success_on_text": "{module} is available to all roles again.",
+    "error_title": "Could not change the module",
+    "error_text": "An error occurred while saving the change. Please try again.",
+    "loading": "Loading modules…",
+    "note_always_on": "The dashboard and this super administrator mode are always available."
+  },
+  "date_picker": {
+    "select_date": "Select a date",
+    "select_month": "Select a month",
+    "today": "Today",
+    "current_month": "Current month",
+    "clear": "Clear",
+    "previous_month": "Previous month",
+    "next_month": "Next month",
+    "previous_year": "Previous year",
+    "next_year": "Next year",
+    "time": "Time"
+  }
+}

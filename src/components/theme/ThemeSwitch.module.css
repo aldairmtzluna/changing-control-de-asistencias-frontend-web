@@ -1,0 +1,40 @@
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+  flex: none;
+}
+
+.active,
+.idle {
+  width: 27px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.active {
+  background: var(--gradient-brand);
+  color: #fff;
+  box-shadow: 0 7px 16px -12px rgba(227, 36, 147, 0.9);
+}
+
+.idle {
+  color: var(--c-text-faint);
+}
+
+.idle:hover {
+  background: var(--c-surface-strong);
+  color: var(--c-white);
+}

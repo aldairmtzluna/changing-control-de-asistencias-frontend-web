@@ -1,0 +1,107 @@
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--c-border-soft);
+}
+
+.summary {
+  color: var(--c-text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.arrow,
+.pageButton {
+  width: 29px;
+  height: 29px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--c-text-soft);
+  font-size: 10.5px;
+  font-weight: 750;
+  transition:
+    border-color 0.14s ease,
+    background 0.14s ease,
+    color 0.14s ease,
+    transform 0.12s var(--ease-out);
+}
+
+.arrow:hover:not(:disabled),
+.pageButton:hover {
+  border-color: var(--c-border);
+  background: var(--c-surface);
+  color: var(--c-white);
+}
+
+.arrow:active:not(:disabled),
+.pageButton:active {
+  transform: translateY(1px);
+}
+
+.arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.pageButton:focus-visible,
+.arrow:focus-visible {
+  outline: 2px solid var(--c-purple-light);
+  outline-offset: 2px;
+}
+
+.pageActive,
+.pageActive:hover {
+  border-color: transparent;
+  background: var(--gradient-brand);
+  color: #fff;
+  box-shadow: 0 9px 20px -14px rgba(227, 36, 147, 0.95);
+}
+
+.ellipsis {
+  min-width: 20px;
+  color: var(--c-text-faint);
+  font-size: 11px;
+  text-align: center;
+  user-select: none;
+}
+
+:global([data-theme='light']) .arrow:hover:not(:disabled),
+:global([data-theme='light']) .pageButton:hover {
+  background: rgba(123, 43, 211, 0.075);
+  color: var(--c-text);
+}
+
+:global([data-theme='light']) .pageActive,
+:global([data-theme='light']) .pageActive:hover {
+  background: var(--gradient-brand);
+  color: #fff;
+}
+
+@media (max-width: 560px) {
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pager {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

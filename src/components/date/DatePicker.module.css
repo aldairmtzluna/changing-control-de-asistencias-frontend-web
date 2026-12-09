@@ -1,0 +1,299 @@
+.trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.trigger:disabled {
+  cursor: not-allowed;
+}
+
+.trigger:focus-visible {
+  outline: none;
+}
+
+.triggerValue {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.placeholder {
+  color: var(--c-text-faint);
+}
+
+.triggerIcon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-text-muted);
+  transition: color 0.14s ease;
+}
+
+.trigger:hover:not(:disabled) .triggerIcon {
+  color: var(--c-purple-light);
+}
+
+.popover {
+  position: fixed;
+  z-index: 1120;
+  padding: 9px;
+  border: 1px solid var(--c-border);
+  border-radius: 14px;
+  background: var(--c-card);
+  box-shadow: var(--shadow-lg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: datePickerIn 0.14s var(--ease-out);
+}
+
+.popoverAbove {
+  transform: translateY(-100%);
+}
+
+@keyframes datePickerIn {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.popoverAbove {
+  animation-name: datePickerInAbove;
+}
+
+@keyframes datePickerInAbove {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-100% + 2px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-100%);
+  }
+}
+
+.calendarHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 2px 7px;
+}
+
+.calendarHead strong {
+  color: var(--c-white);
+  font-size: 11.5px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.navButton {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--c-border-soft);
+  border-radius: 8px;
+  background: var(--c-surface);
+  color: var(--c-text-soft);
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease;
+}
+
+.navButton:hover {
+  border-color: rgba(138, 43, 226, 0.3);
+  background: var(--c-surface-strong);
+  color: var(--c-white);
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  padding: 4px 0 6px;
+  border-top: 1px solid var(--c-border-soft);
+}
+
+.weekdays span {
+  color: var(--c-text-faint);
+  font-size: 7.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.day {
+  width: 100%;
+  aspect-ratio: 1;
+  min-height: 31px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--c-text-soft);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background 0.13s ease,
+    border-color 0.13s ease,
+    color 0.13s ease;
+}
+
+.day:hover:not(:disabled) {
+  border-color: var(--c-border);
+  background: var(--c-surface-strong);
+  color: var(--c-white);
+}
+
+.dayToday {
+  border-color: rgba(138, 43, 226, 0.38);
+}
+
+.daySelected,
+.daySelected:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--gradient-brand);
+  color: #fff;
+  font-weight: 800;
+}
+
+.day:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
+.blankDay {
+  min-height: 31px;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--c-border-soft);
+}
+
+.footerButton {
+  min-height: 25px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--c-purple-light);
+  font-size: 9.5px;
+  font-weight: 750;
+}
+
+.footerButton:hover:not(:disabled) {
+  background: rgba(138, 43, 226, 0.09);
+}
+
+.footerButton:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.monthGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  padding-top: 5px;
+  border-top: 1px solid var(--c-border-soft);
+}
+
+.monthButton {
+  min-height: 38px;
+  padding: 0 5px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--c-text-soft);
+  font-size: 10px;
+  font-weight: 650;
+  transition:
+    background 0.13s ease,
+    border-color 0.13s ease,
+    color 0.13s ease;
+}
+
+.monthButton:hover {
+  border-color: var(--c-border);
+  background: var(--c-surface-strong);
+  color: var(--c-white);
+}
+
+.monthCurrent {
+  border-color: rgba(138, 43, 226, 0.28);
+}
+
+.monthSelected,
+.monthSelected:hover {
+  border-color: transparent;
+  background: var(--gradient-brand);
+  color: #fff;
+  font-weight: 800;
+}
+
+.dateTimeRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(100px, 0.65fr);
+  gap: 8px;
+}
+
+.timeNative {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+:global([data-theme='light']) .popover {
+  border-color: rgba(43, 20, 71, 0.12);
+  background: #fff;
+}
+
+:global([data-theme='light']) .calendarHead strong,
+:global([data-theme='light']) .day:hover:not(:disabled),
+:global([data-theme='light']) .monthButton:hover {
+  color: var(--c-text);
+}
+
+:global([data-theme='light']) .navButton:hover {
+  color: var(--c-text);
+}
+
+@media (max-width: 520px) {
+  .dateTimeRow {
+    grid-template-columns: 1fr;
+  }
+}

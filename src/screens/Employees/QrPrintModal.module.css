@@ -1,0 +1,365 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.panel {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.panelHead h3 {
+  color: var(--c-white);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.countBadge {
+  min-width: 25px;
+  height: 23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 7px;
+  border: 1px solid rgba(138, 43, 226, 0.2);
+  border-radius: var(--r-pill);
+  background: rgba(138, 43, 226, 0.1);
+  color: var(--c-purple-light);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.searchBox {
+  min-height: 35px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 11px;
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+  color: var(--c-text-muted);
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.searchBox:focus-within {
+  border-color: rgba(138, 43, 226, 0.45);
+  background: var(--c-surface-strong);
+}
+
+.searchBox input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--c-white);
+  font-size: 10.5px;
+}
+
+.searchBox input::placeholder {
+  color: var(--c-text-faint);
+}
+
+.searchBox input:disabled {
+  opacity: 0.6;
+}
+
+.selectionActions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.textButton {
+  min-height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--c-text-soft);
+  font-size: 9px;
+  font-weight: 750;
+  transition:
+    border-color 0.14s ease,
+    background 0.14s ease,
+    color 0.14s ease;
+}
+
+.textButton:hover:not(:disabled) {
+  border-color: rgba(138, 43, 226, 0.32);
+  background: rgba(138, 43, 226, 0.08);
+  color: var(--c-white);
+}
+
+.textButton:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.tableWrap {
+  margin-top: 10px;
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 10px;
+}
+
+.table th {
+  padding: 8px;
+  border-bottom: 1px solid var(--c-border-soft);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--c-text-faint);
+  font-size: 7.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+  color: var(--c-text-soft);
+  line-height: 1.35;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr {
+  transition: background 0.14s ease;
+}
+
+.checkColumn {
+  width: 31px;
+  text-align: center !important;
+}
+
+.numberColumn {
+  width: 77px;
+}
+
+.removeColumn {
+  width: 34px;
+  text-align: right !important;
+}
+
+.checkbox {
+  width: 14px;
+  height: 14px;
+  display: block;
+  margin: 0 auto;
+  accent-color: var(--c-pink-dark);
+  cursor: pointer;
+}
+
+.employeeNumber {
+  color: var(--c-text);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.rowSelected {
+  background: rgba(138, 43, 226, 0.09);
+}
+
+.stateCell {
+  height: 156px;
+  color: var(--c-text-muted) !important;
+  font-size: 10px;
+  text-align: center !important;
+}
+
+.stateCell :global(.spinner) {
+  margin-inline: auto;
+}
+
+.errorText {
+  color: var(--c-danger);
+}
+
+.removeButton {
+  width: 27px;
+  height: 27px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--c-text-faint);
+  transition:
+    border-color 0.14s ease,
+    background 0.14s ease,
+    color 0.14s ease;
+}
+
+.removeButton:hover:not(:disabled) {
+  border-color: rgba(255, 92, 122, 0.3);
+  background: rgba(255, 92, 122, 0.1);
+  color: var(--c-danger);
+}
+
+.removeButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.optionsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--c-border-soft);
+}
+
+.pageSizeLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--c-text-muted);
+  font-size: 9.5px;
+  font-weight: 650;
+}
+
+.pageSizeSelect {
+  min-height: 31px;
+  padding: 0 9px;
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  background: var(--c-card);
+  color: var(--c-text);
+  font-size: 10px;
+  outline: 0;
+}
+
+.pageSizeSelect:focus {
+  border-color: var(--c-purple-light);
+}
+
+.optionsHint {
+  color: var(--c-text-faint);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.footerBar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.footerStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--c-text-muted);
+  font-size: 9.5px;
+  font-weight: 650;
+}
+
+.footerButtons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.footerButtons :global(button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .panel {
+    padding: 12px;
+  }
+
+  .numberColumn {
+    width: 66px;
+  }
+
+  .footerBar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .footerStatus {
+    min-height: 20px;
+  }
+
+  .footerButtons {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .footerButtons > button {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+:global([data-theme='light']) .panel {
+  background: rgba(255, 255, 255, 0.58);
+}
+
+:global([data-theme='light']) .tableWrap {
+  background: rgba(255, 255, 255, 0.64);
+}
+
+:global([data-theme='light']) .table th {
+  background: rgba(43, 20, 71, 0.035);
+}
+
+:global([data-theme='light']) .rowSelected {
+  background: rgba(123, 43, 211, 0.06);
+}
+
+:global([data-theme='light']) .pageSizeSelect {
+  background: #fff;
+}

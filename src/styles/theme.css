@@ -1,0 +1,112 @@
+/**
+ * Tema claro y transición global de Changing.
+ *
+ * El tema oscuro vive en tokens.css. Aquí se sobrescriben los mismos tokens
+ * para el tema claro, de modo que todos los módulos cambien sin duplicar
+ * reglas. La transición se activa sólo durante el cambio y se retira después
+ * para no interferir con el resto de animaciones de la aplicación.
+ */
+
+:root[data-theme='light'] {
+  --c-black: #f3eff8;
+  --c-black-soft: #ebe5f2;
+  --c-card: #ffffff;
+  --c-card-raised: #faf7fd;
+
+  --c-purple-dark: #3d1f63;
+  --c-purple: #6d2fb5;
+  --c-purple-light: #7b2bd3;
+
+  --c-pink-dark: #c31d7c;
+  --c-pink: #e34373;
+  --c-pink-light: #e85b74;
+
+  --c-white: #1c1028;
+  --c-text: rgba(28, 16, 40, 0.8);
+  --c-text-soft: rgba(28, 16, 40, 0.62);
+  --c-text-muted: rgba(28, 16, 40, 0.46);
+  --c-text-faint: rgba(28, 16, 40, 0.28);
+
+  --c-surface: rgba(43, 20, 71, 0.055);
+  --c-surface-strong: rgba(43, 20, 71, 0.09);
+  --c-border: rgba(43, 20, 71, 0.14);
+  --c-border-soft: rgba(43, 20, 71, 0.09);
+
+  --c-success: #0f8b5f;
+  --c-success-soft: rgba(15, 139, 95, 0.12);
+  --c-warning: #a86300;
+  --c-warning-soft: rgba(168, 99, 0, 0.12);
+  --c-danger: #c92f52;
+  --c-danger-soft: rgba(201, 47, 82, 0.12);
+
+  --shadow-sm: 0 2px 12px -8px rgba(35, 15, 58, 0.24);
+  --shadow-md: 0 24px 48px -32px rgba(35, 15, 58, 0.28);
+  --shadow-lg: 0 40px 80px -44px rgba(35, 15, 58, 0.32);
+
+  color-scheme: light;
+}
+
+html.theme-changing,
+html.theme-changing body,
+html.theme-changing body *,
+html.theme-changing body *::before,
+html.theme-changing body *::after {
+  transition-property: background-color, color, border-color, box-shadow, fill, stroke;
+  transition-duration: 3200ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-changing,
+  html.theme-changing body,
+  html.theme-changing body *,
+  html.theme-changing body *::before,
+  html.theme-changing body *::after {
+    transition-duration: 1ms;
+  }
+}
+
+/* Las tablas mantienen una separación fina también en el tema claro. */
+:root[data-theme='light'] table th,
+:root[data-theme='light'] table td {
+  border-color: rgba(43, 20, 71, 0.1);
+}
+
+/* ---------- Scrollbar propia de Changing ---------- */
+
+/* Firefox no soporta los pseudo-elementos de WebKit. */
+@supports (-moz-appearance: none) {
+  html,
+  body,
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(138, 43, 226, 0.58) transparent;
+  }
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, var(--c-purple-light), var(--c-pink-dark)) padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  border-width: 2px;
+  background:
+    linear-gradient(180deg, var(--c-pink), var(--c-purple-light)) padding-box;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}

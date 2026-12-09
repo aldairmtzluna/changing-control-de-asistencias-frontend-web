@@ -1,0 +1,901 @@
+{
+  "app": {
+    "name": "Changing",
+    "tagline": "Control de asistencias"
+  },
+  "admin": {
+    "shell": {
+      "admin": "Administración",
+      "workspace": "Espacio administrativo",
+      "workspace_text": "Administra tu organización con la mejor experiencia.",
+      "connected": "Sistema operativo",
+      "module": "Módulo administrativo"
+    },
+    "nav": {
+      "label": "Módulos administrativos",
+      "open_menu": "Abrir menú de módulos",
+      "dashboard": "Panel",
+      "employees": "Empleados",
+      "schedules": "Horarios",
+      "attendance": "Asistencias",
+      "roles": "Roles",
+      "departments": "Departamentos",
+      "positions": "Puestos",
+      "users": "Usuarios",
+      "kiosks": "Kioscos",
+      "notifications": "Notificaciones",
+      "codeHistory": "Historial de códigos",
+      "badgeEvents": "Eventos de gafetes",
+      "groups": {
+        "principal": "Principal",
+        "administration": "Administración",
+        "operation": "Operación",
+        "audit": "Auditoría"
+      },
+      "superadmin": "Superadministrador"
+    },
+    "modules": {
+      "title": "Módulos administrativos",
+      "subtitle": "Selecciona un módulo para administrar tu organización",
+      "dashboard": {
+        "description": "Resumen del día y acceso a todos los módulos."
+      },
+      "employees": {
+        "description": "Altas, bajas, horarios, asistencias y gafetes."
+      },
+      "schedules": {
+        "title": "Horarios",
+        "subtitle": "Administra turnos, tolerancias y conceptos de checada para cada empleado.",
+        "description": "Turnos, tolerancias y reloj de conceptos."
+      },
+      "attendance": {
+        "title": "Asistencias",
+        "subtitle": "Consulta el historial de checadas y descarga reportes por día, quincena o mes.",
+        "description": "Historial de checadas y reportes en Excel."
+      },
+      "roles": {
+        "title": "Roles",
+        "subtitle": "Define los perfiles de acceso que se asignan a los usuarios del sistema.",
+        "description": "Perfiles de acceso y permisos."
+      },
+      "departments": {
+        "title": "Departamentos",
+        "subtitle": "Organiza las áreas y la estructura interna de la empresa.",
+        "description": "Áreas y estructura de la empresa."
+      },
+      "positions": {
+        "title": "Puestos",
+        "subtitle": "Administra los puestos de trabajo y el departamento al que pertenecen.",
+        "description": "Puestos de trabajo por departamento."
+      },
+      "users": {
+        "title": "Usuarios",
+        "subtitle": "Gestiona las cuentas administrativas, sus roles y contraseñas de acceso.",
+        "description": "Cuentas administrativas y contraseñas."
+      },
+      "kiosks": {
+        "title": "Kioscos",
+        "subtitle": "Registra los dispositivos autorizados para capturar asistencias.",
+        "description": "Dispositivos de registro de asistencia."
+      },
+      "notifications": {
+        "title": "Notificaciones",
+        "subtitle": "Envía y administra avisos dirigidos a los usuarios del sistema.",
+        "description": "Avisos y mensajes para los usuarios."
+      },
+      "codeHistory": {
+        "title": "Historial de códigos",
+        "subtitle": "Audita la emisión y los reemplazos de los códigos QR de los gafetes.",
+        "description": "Auditoría de códigos QR emitidos."
+      },
+      "badgeEvents": {
+        "title": "Eventos de gafetes",
+        "subtitle": "Consulta la trazabilidad de emisiones, pérdidas y reemplazos de gafetes.",
+        "description": "Trazabilidad de emisión y reemplazo."
+      },
+      "superadmin": {
+        "title": "Control de módulos",
+        "subtitle": "Enciende o apaga los módulos del panel administrativo.",
+        "description": "Módulos y accesos del panel."
+      }
+    },
+    "actions": {
+      "new": "Nuevo registro",
+      "view": "Ver detalle",
+      "edit": "Editar",
+      "deactivate": "Desactivar",
+      "restore": "Reactivar",
+      "purge": "Eliminar permanentemente",
+      "retry": "Reintentar",
+      "close": "Cerrar",
+      "cancel": "Cancelar",
+      "save": "Guardar",
+      "save_changes": "Guardar cambios",
+      "create": "Crear",
+      "saving": "Guardando…"
+    },
+    "tabs": {
+      "active": "Activos",
+      "inactive": "Inactivos",
+      "all_records": "Todos los registros"
+    },
+    "search": {
+      "label": "Buscar registros",
+      "placeholder": "Buscar en {module}…",
+      "schedule_placeholder": "Buscar horario por nombre…"
+    },
+    "table": {
+      "actions": "Acciones",
+      "count": "{count} registros"
+    },
+    "status": {
+      "active": "Activo",
+      "inactive": "Inactivo",
+      "lost_inactive": "Extraviado, inactivo"
+    },
+    "loading": "Cargando información…",
+    "empty": {
+      "title": "Sin registros",
+      "hint": "Crea el primer registro o ajusta la búsqueda."
+    },
+    "errors": {
+      "title": "No se pudo completar la acción",
+      "generic": "Ocurrió un error inesperado. Intenta de nuevo.",
+      "load": "No se pudo cargar la información del módulo.",
+      "network": "No se pudo conectar con el servidor. Revisa tu conexión.",
+      "duplicate": "Ya existe un registro con esos datos.",
+      "related": "No se puede completar la acción porque este registro está relacionado con otros datos.",
+      "validation": "Revisa los datos capturados e intenta de nuevo.",
+      "not_found": "El registro ya no existe o fue eliminado."
+    },
+    "form": {
+      "create_title": "Nuevo registro en {module}",
+      "edit_title": "Editar registro de {module}",
+      "create_subtitle": "Completa los datos para crear el registro.",
+      "new_item": "nuevo registro",
+      "required": "Este campo es obligatorio",
+      "select_placeholder": "Selecciona una opción",
+      "email_invalid": "Ingresa un correo válido",
+      "phone_invalid": "Ingresa un teléfono válido",
+      "url_invalid": "Ingresa una URL válida",
+      "too_long": "Máximo {max} caracteres",
+      "password_short": "La contraseña debe tener al menos 8 caracteres"
+    },
+    "help": {
+      "password_edit": "Déjala vacía para conservar la contraseña actual."
+    },
+    "confirm": {
+      "create_title": "¿Crear registro en {module}?",
+      "create_text": "Se agregará un nuevo registro a {module}. ¿Deseas continuar?",
+      "update_title": "¿Guardar cambios en {name}?",
+      "update_text": "Se actualizará el registro de {module} llamado {name}.",
+      "delete_title": "¿Desactivar {name}?",
+      "delete_text": "El registro de {module} llamado {name} pasará a inactivos y podrás reactivarlo después.",
+      "restore_title": "¿Reactivar {name}?",
+      "restore_text": "El registro de {module} volverá a estar activo.",
+      "purge_title": "¿Eliminar definitivamente {name}?",
+      "purge_text": "Esta acción borrará el registro de {module} de forma permanente. No se puede deshacer."
+    },
+    "success": {
+      "created_title": "Registro creado",
+      "created_text": "El nuevo registro de {module} se guardó correctamente.",
+      "updated_title": "Cambios guardados",
+      "updated_text": "La información de {name} se actualizó correctamente.",
+      "deactivated_title": "Registro desactivado",
+      "deactivated_text": "{name} pasó a inactivos.",
+      "restored_title": "Registro reactivado",
+      "restored_text": "{name} volvió a estar activo.",
+      "purged_title": "Registro eliminado",
+      "purged_text": "{name} se eliminó permanentemente."
+    },
+    "detail": {
+      "title": "Detalle de {module}"
+    },
+    "fields": {
+      "name": "Nombre",
+      "slug": "Identificador",
+      "description": "Descripción",
+      "code": "Código",
+      "department": "Departamento",
+      "role": "Rol",
+      "first_name": "Nombre(s)",
+      "last_name": "Apellidos",
+      "user": "Usuario",
+      "username": "Nombre de usuario",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "photo_url": "URL de fotografía",
+      "password": "Contraseña",
+      "status": "Estado",
+      "location": "Ubicación",
+      "device_id": "ID del dispositivo",
+      "last_seen": "Última conexión",
+      "last_login": "Último acceso",
+      "title": "Título",
+      "body": "Mensaje",
+      "type": "Tipo",
+      "read_at": "Leída el",
+      "employee": "Empleado",
+      "movement": "Movimiento",
+      "check_status": "Estado de checada",
+      "checked_at": "Fecha y hora",
+      "kiosk": "Kiosco",
+      "schedule": "Horario",
+      "origin": "Origen",
+      "notes": "Notas",
+      "employee_code": "Código de gafete",
+      "reason": "Motivo",
+      "replaced_by": "Reemplazado por",
+      "event_type": "Evento",
+      "previous_code": "Código anterior",
+      "created_at": "Fecha de creación",
+      "date": "Fecha",
+      "concepts": "Conceptos",
+      "tolerance": "Tolerancia",
+      "effective": "Vigencia",
+      "called_employees": "Llamados"
+    },
+    "placeholders": {
+      "slug": "ej. administrador",
+      "code": "ej. RRHH",
+      "notification_type": "ej. sistema"
+    },
+    "values": {
+      "pending": "Pendiente",
+      "movement": {
+        "entrada": "Entrada",
+        "salida": "Salida",
+        "salida_comida": "Salida a comer",
+        "regreso_comida": "Regreso de comer"
+      },
+      "checkStatus": {
+        "on_time": "A tiempo",
+        "late": "Retardo",
+        "absence": "Ausencia",
+        "early_leave": "Salida anticipada",
+        "outside_window": "Fuera de horario"
+      },
+      "origin": {
+        "kiosk": "Kiosco",
+        "web": "Web",
+        "manual": "Manual",
+        "api": "API"
+      },
+      "codeReason": {
+        "initial": "Inicial",
+        "issued": "Emitido",
+        "replaced": "Reemplazado",
+        "lost": "Extraviado",
+        "gafete extraviado": "Gafete extraviado"
+      },
+      "badgeEvent": {
+        "issued": "Primer emisión",
+        "reported_lost": "Reportado",
+        "replaced": "Reemplazado",
+        "scanned": "Escaneado"
+      }
+    }
+  },
+  "login": {
+    "title": "Inicia sesión",
+    "subtitle": "Accede con tu usuario o correo electrónico para administrar asistencias, horarios y personal.",
+    "identifier_label": "Usuario o correo electrónico",
+    "identifier_placeholder": "usuario o nombre@empresa.com",
+    "password_label": "Contraseña",
+    "password_placeholder": "Tu contraseña",
+    "submit": "Iniciar sesión",
+    "submitting": "Verificando…",
+    "show_password": "Mostrar contraseña",
+    "hide_password": "Ocultar contraseña",
+    "required_field": "Este campo es obligatorio",
+    "errors": {
+      "email_required": "El correo electrónico es obligatorio.",
+      "password_required": "La contraseña es obligatoria.",
+      "both_required": "Debes ingresar tu usuario o correo y tu contraseña.",
+      "email_invalid_format": "El usuario o correo electrónico no tiene un formato válido.",
+      "email_not_found": "El usuario o correo electrónico es incorrecto.",
+      "identifier_not_found": "El usuario o correo electrónico es incorrecto.",
+      "password_incorrect": "La contraseña es incorrecta.",
+      "credentials_invalid": "El correo y la contraseña son incorrectos.",
+      "user_inactive": "Tu usuario está desactivado. Contacta a Recursos Humanos.",
+      "network": "No se pudo conectar con el servidor. Revisa tu conexión.",
+      "unexpected": "Ocurrió un error inesperado. Intenta de nuevo."
+    },
+    "alerts": {
+      "both_missing_title": "Faltan datos",
+      "both_missing_text": "Debes ingresar tu usuario o correo y tu contraseña antes de continuar.",
+      "email_incorrect_title": "Usuario o correo incorrecto",
+      "email_incorrect_text": "No encontramos una cuenta con ese usuario o correo. Verifícalo e intenta de nuevo.",
+      "password_incorrect_title": "Contraseña incorrecta",
+      "password_incorrect_text": "La contraseña no corresponde a ese usuario o correo. Intenta otra vez.",
+      "credentials_invalid_title": "Datos incorrectos",
+      "credentials_invalid_text": "El usuario o correo y la contraseña son incorrectos.",
+      "inactive_title": "Usuario desactivado",
+      "inactive_text": "Tu cuenta está desactivada. Contacta a Recursos Humanos para reactivarla.",
+      "network_title": "Sin conexión",
+      "network_text": "No se pudo conectar con el servidor. Revisa tu red e intenta de nuevo.",
+      "success_title": "Bienvenido",
+      "success_text": "Credenciales correctas. Cargando tu panel…",
+      "error_generic_title": "No se pudo iniciar sesión",
+      "error_generic_text": "Ocurrió un problema al iniciar sesión. Intenta de nuevo."
+    }
+  },
+  "alert": {
+    "accept": "Aceptar",
+    "cancel": "Cancelar",
+    "close": "Cerrar alerta"
+  },
+  "home": {
+    "greeting": "Hola, {name}",
+    "subtitle": "Este es el estado del personal hoy.",
+    "logout": "Cerrar sesión",
+    "loading": "Cargando panel…",
+    "role_admin": "Administrador",
+    "role_supervisor": "Supervisor",
+    "role_employee": "Empleado",
+    "cards": {
+      "employees": "Empleados activos",
+      "present": "Presentes hoy",
+      "late": "Retardos",
+      "kiosks": "Kioscos en línea"
+    },
+    "sections": {
+      "today": "Asistencias de hoy",
+      "upcoming": "Lo que viene"
+    },
+    "table": {
+      "employee": "Empleado",
+      "area": "Área",
+      "check_in": "Entrada",
+      "check_out": "Salida",
+      "status": "Estado",
+      "empty": "Aún no hay checadas registradas hoy."
+    },
+    "status": {
+      "in": "Dentro",
+      "late": "Retardo",
+      "lunch": "En comida",
+      "out": "Salió",
+      "absent": "Sin registro"
+    },
+    "placeholder": {
+      "title": "Panel en construcción",
+      "text": "Los módulos de empleados, horarios, incidencias y reportes llegan en las siguientes entregas."
+    },
+    "role_superadmin": "Superadministrador"
+  },
+  "nav": {
+    "dashboard": "Panel",
+    "employees": "Empleados",
+    "schedules": "Horarios",
+    "attendance": "Asistencias",
+    "reports": "Reportes",
+    "settings": "Configuración"
+  },
+  "common": {
+    "language": "Idioma",
+    "spanish": "Español",
+    "english": "Inglés",
+    "close": "Cerrar",
+    "search_select": {
+      "search": "Buscar...",
+      "placeholder": "Selecciona una opción",
+      "no_results": "No hay resultados.",
+      "no_options": "No hay opciones disponibles."
+    }
+  },
+  "session": {
+    "expired_title": "Sesión finalizada",
+    "expired_text": "Tu sesión expiró por seguridad. Vuelve a iniciar sesión para continuar.",
+    "remaining_label": "Sesión activa por {time}"
+  },
+  "logout": {
+    "confirm_title": "¿Cerrar sesión?",
+    "confirm_text": "Tu sesión se cerrará y tendrás que ingresar tus credenciales de nuevo.",
+    "accept": "Cerrar sesión",
+    "cancel": "Continuar aquí"
+  },
+  "clock": {
+    "hour": "Hora",
+    "minute": "Min",
+    "increase_hour": "Aumentar hora",
+    "decrease_hour": "Disminuir hora",
+    "increase_minute": "Aumentar minuto",
+    "decrease_minute": "Disminuir minuto"
+  },
+  "employees": {
+    "title": "Empleados",
+    "subtitle": "Administra la plantilla, sus horarios y su asistencia.",
+    "back_home": "Volver al panel",
+    "new_employee": "Nuevo empleado",
+    "search_placeholder": "Buscar por nombre, número, correo o puesto…",
+    "loading": "Cargando empleados…",
+    "tabs": {
+      "active": "Activos",
+      "inactive": "Inactivos"
+    },
+    "empty": {
+      "active": "No hay empleados activos con ese filtro.",
+      "inactive": "No hay empleados inactivos por ahora."
+    },
+    "table": {
+      "number": "No. Empleado",
+      "name": "Nombre(s)",
+      "last_name": "Apellidos",
+      "email": "Correo",
+      "phone": "Teléfono",
+      "position": "Puesto",
+      "actions": "Acciones",
+      "sort_by": "Ordenar por {column}"
+    },
+    "no_value": "—",
+    "actions": {
+      "edit": "Editar empleado",
+      "delete": "Desactivar empleado",
+      "more": "Más acciones",
+      "view": "Ver detalle",
+      "schedules": "Horarios",
+      "attendance": "Asistencia diaria",
+      "history": "Histórico",
+      "qr": "Código QR",
+      "reactivate": "Reactivar empleado",
+      "purge": "Eliminar permanentemente"
+    },
+    "menu": {
+      "label": "Más acciones de {name}"
+    },
+    "status": {
+      "active": "Activo",
+      "inactive": "Inactivo"
+    },
+    "detail": {
+      "title": "Detalle del empleado",
+      "subtitle": "Información completa de {name}",
+      "employee_number": "No. de empleado",
+      "rfc": "RFC",
+      "curp": "CURP",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "position": "Puesto",
+      "department": "Departamento",
+      "supervisor": "Supervisor",
+      "hire_date": "Fecha de ingreso",
+      "created_at": "Alta en el sistema",
+      "badge": "Gafete",
+      "badge_pending": "Sin emitir",
+      "badge_active": "Activo",
+      "badge_lost": "Reportado como extraviado",
+      "no_supervisor": "Sin supervisor",
+      "close": "Cerrar"
+    },
+    "form": {
+      "create_title": "Nuevo empleado",
+      "edit_title": "Editar empleado",
+      "create_subtitle": "Captura los datos para dar de alta al empleado.",
+      "edit_subtitle": "Actualiza la información de {name}.",
+      "employee_number": "No. de empleado",
+      "first_name": "Nombre(s)",
+      "last_name": "Apellidos",
+      "rfc": "RFC",
+      "rfc_placeholder": "Ej. ABCD010101XXX",
+      "curp": "CURP",
+      "curp_placeholder": "Ej. ABCD010101HDFRRN01",
+      "email": "Correo electrónico",
+      "phone": "Teléfono (opcional)",
+      "position": "Puesto",
+      "position_placeholder": "Selecciona un puesto",
+      "hire_date": "Fecha de ingreso (opcional)",
+      "cancel": "Cancelar",
+      "save": "Guardar empleado",
+      "saving": "Guardando…",
+      "required": "Este campo es obligatorio",
+      "rfc_required": "El RFC es obligatorio",
+      "rfc_invalid": "Ingresa un RFC válido",
+      "curp_required": "La CURP es obligatoria",
+      "curp_invalid": "La CURP debe tener 18 caracteres alfanuméricos",
+      "email_invalid": "Ingresa un correo válido",
+      "phone_invalid": "Ingresa un teléfono válido",
+      "position_required": "Selecciona un puesto",
+      "number_too_long": "Máximo 30 caracteres",
+      "name_too_long": "Máximo 80 caracteres"
+    },
+    "confirm": {
+      "deactivate_title": "¿Desactivar a {name}?",
+      "deactivate_text": "El empleado pasará a la lista de inactivos y dejará de poder checar. Podrás reactivarlo después.",
+      "deactivate_accept": "Desactivar",
+      "purge_title": "¿Eliminar permanentemente a {name}?",
+      "purge_text": "Se borrarán sus horarios, asistencias e historial de gafete. Esta acción no se puede deshacer.",
+      "purge_accept": "Eliminar permanentemente",
+      "reactivate_title": "¿Reactivar a {name}?",
+      "reactivate_text": "Volverá a la lista de activos y podrá checar y usar todos sus servicios.",
+      "reactivate_accept": "Reactivar",
+      "create_title": "¿Registrar este empleado?",
+      "create_text": "Se dará de alta a {name} y se generará su código de gafete.",
+      "create_accept": "Registrar empleado",
+      "update_title": "¿Guardar los cambios?",
+      "update_text": "Se actualizará la información de {name}.",
+      "update_accept": "Guardar cambios",
+      "schedule_save_title": "¿Guardar este horario?",
+      "schedule_save_text": "Se asignará a {name} con los cuatro conceptos y la tolerancia indicada.",
+      "schedule_save_accept": "Guardar horario",
+      "schedule_delete_title": "¿Desactivar este horario?",
+      "schedule_delete_text": "El horario dejará de estar vigente para {name}.",
+      "schedule_delete_accept": "Desactivar horario"
+    },
+    "success": {
+      "created_title": "Empleado registrado",
+      "created_text": "{name} se agregó correctamente.",
+      "updated_title": "Cambios guardados",
+      "updated_text": "La información se actualizó correctamente.",
+      "deactivated_title": "Empleado desactivado",
+      "deactivated_text": "{name} ahora está en la lista de inactivos.",
+      "reactivated_title": "Empleado reactivado",
+      "reactivated_text": "{name} volvió a estar activo.",
+      "purged_title": "Empleado eliminado",
+      "purged_text": "El registro se eliminó permanentemente.",
+      "schedule_saved_title": "Horario guardado",
+      "schedule_saved_text": "El horario de {name} se guardó correctamente.",
+      "schedule_deleted_title": "Horario desactivado",
+      "schedule_deleted_text": "El horario dejó de estar vigente."
+    },
+    "errors": {
+      "title": "No se pudo completar la acción",
+      "text": "Ocurrió un error al procesar la solicitud. Intenta de nuevo.",
+      "employee_number_duplicate": "Ya existe un empleado con ese número.",
+      "position_not_found": "El puesto ya no está disponible.",
+      "inactive": "El empleado está inactivo. Reactívalo para continuar.",
+      "unknown": "Ocurrió un error inesperado. Intenta de nuevo."
+    },
+    "schedules": {
+      "title": "Horarios de {name}",
+      "subtitle": "Asigna horarios por concepto y define la tolerancia.",
+      "new": "Nuevo horario",
+      "edit": "Editar",
+      "delete": "Desactivar",
+      "empty": "Este empleado aún no tiene horarios asignados.",
+      "current": "Horarios asignados",
+      "current_hint": "El horario más reciente se usa para evaluar las checadas.",
+      "effective": "Vigencia",
+      "from": "Desde {date}",
+      "to": "Hasta {date}",
+      "open": "Sin fecha de fin",
+      "tolerance": "Tolerancia",
+      "minutes": "{count} min",
+      "concepts": "Conceptos del horario",
+      "entry": "Entrada",
+      "lunch_start": "Salida a comer",
+      "lunch_end": "Regreso de comer",
+      "exit": "Salida",
+      "name": "Nombre del horario",
+      "name_placeholder": "Turno general",
+      "effective_from": "Fecha de inicio",
+      "effective_to": "Fecha de fin (opcional)",
+      "include_lunch": "Incluir horario de comida",
+      "save": "Guardar horario",
+      "saving": "Guardando…",
+      "cancel": "Cancelar",
+      "close": "Cerrar",
+      "edit_subtitle": "Ajusta los conceptos y la tolerancia de este horario.",
+      "validation": {
+        "name_required": "Escribe un nombre para el horario",
+        "date_required": "Selecciona la fecha de inicio",
+        "date_invalid": "La fecha final no puede ser anterior al inicio",
+        "tolerance_invalid": "La tolerancia debe estar entre 0 y 120 minutos",
+        "times_invalid": "La salida debe ser distinta a la entrada",
+        "lunch_invalid": "El horario de comida no es válido",
+        "calls_required": "Agrega al menos un empleado como llamado."
+      },
+      "clock_hint": "Toca o arrastra la esfera",
+      "tolerance_label": "Tolerancia (minutos)",
+      "lunch_minutes": "Duración de comida: {count} min",
+      "calls": "Llamados",
+      "calls_hint": "Empleados asignados a este horario. Un empleado puede tener más de un horario si las horas no se empalman.",
+      "calls_count": "{count} llamados",
+      "call_placeholder": "Selecciona un empleado para llamar",
+      "search_employee": "Buscar empleado...",
+      "no_call_candidates": "No hay empleados disponibles para agregar.",
+      "add_call": "Agregar llamado",
+      "remove_call": "Quitar llamado",
+      "calls_empty": "Aún no hay empleados llamados a este horario.",
+      "replace_call": "Sustituir",
+      "replacing": "Sustituyendo…",
+      "current_call": "Llamado actual",
+      "replacement_employee": "Empleado sustituto",
+      "replacement_placeholder": "Selecciona al empleado que cubrirá el llamado",
+      "no_replacement_candidates": "No hay empleados disponibles para cubrir este llamado.",
+      "replace_hint": "El empleado sustituto no puede tener otro llamado en este mismo horario ni otro horario que se empalme.",
+      "replace_confirm_title": "¿Sustituir a {current} por {replacement}?",
+      "replace_confirm_text": "El llamado cambiará de empleado. Se validará que el sustituto no tenga otro llamado en este horario ni horarios empalmados.",
+      "replace_confirm_accept": "Sustituir llamado",
+      "replace_success_title": "Llamado sustituido",
+      "replace_success_text": "Se sustituyó a {current} por {replacement}."
+    },
+    "attendance": {
+      "title": "Asistencia diaria",
+      "subtitle": "Movimientos de {name} en tiempo real.",
+      "live": "En vivo",
+      "reconnecting": "Reconectando…",
+      "today": "Hoy",
+      "prev_day": "Día anterior",
+      "next_day": "Día siguiente",
+      "summary_total": "Movimientos",
+      "summary_on_time": "A tiempo",
+      "summary_late": "Retardos",
+      "summary_incidences": "Incidencias",
+      "empty": "Aún no hay movimientos registrados para este día.",
+      "movement": "Concepto",
+      "time": "Hora",
+      "status": "Estado",
+      "kiosk": "Kiosco",
+      "origin": "Origen",
+      "notes": "Notas",
+      "close": "Cerrar",
+      "check_status": {
+        "on_time": "A tiempo",
+        "late": "Retardo",
+        "early_leave": "Salida anticipada",
+        "outside_window": "Fuera de ventana",
+        "manual": "Manual"
+      },
+      "movement_labels": {
+        "entrada": "Entrada",
+        "salida_comida": "Salida a comer",
+        "regreso_comida": "Regreso de comer",
+        "salida": "Salida"
+      },
+      "origin_labels": {
+        "kiosk": "Kiosco",
+        "supervisor": "Supervisor"
+      },
+      "new_movement": "Nuevo movimiento registrado",
+      "date_label": "Día consultado",
+      "scheduled": "Horario: {name}",
+      "no_schedule": "Sin horario asignado"
+    },
+    "history": {
+      "title": "Histórico de {name}",
+      "subtitle": "Calendario de movimientos por día.",
+      "prev_month": "Mes anterior",
+      "next_month": "Mes siguiente",
+      "today": "Mes actual",
+      "legend": {
+        "on_time": "Correcto",
+        "late": "Retardo",
+        "incidence": "Falta / incidencia",
+        "empty": "Sin movimientos"
+      },
+      "day_movements": "{count} movimientos",
+      "no_records": "Sin registros",
+      "close": "Cerrar",
+      "movement_detail": "Detalle del movimiento",
+      "movement_subtitle": "{date} · {time}",
+      "fields": {
+        "date": "Fecha",
+        "time": "Hora",
+        "movement": "Concepto",
+        "status": "Estado",
+        "kiosk": "Kiosco",
+        "origin": "Origen",
+        "schedule": "Horario",
+        "tolerance": "Tolerancia",
+        "notes": "Notas",
+        "no_notes": "Sin notas"
+      },
+      "loading": "Cargando histórico…",
+      "summary": "{count} movimientos en el mes"
+    },
+    "badge": {
+      "title": "Código QR de {name}",
+      "subtitle": "Gestiona el gafete y su impresión.",
+      "status_label": "Estado del gafete",
+      "status": {
+        "pending": "Primer QR pendiente",
+        "active": "Gafete activo",
+        "lost": "Reportado como extraviado"
+      },
+      "code": "Código del gafete",
+      "employee_number": "No. de empleado",
+      "issue_count": "Emisiones",
+      "last_issued": "Última emisión",
+      "reported_lost": "Reportado como extraviado el",
+      "never": "—",
+      "first_issue": "Generar primer QR",
+      "report_lost": "Reportar extraviado",
+      "replace": "Actualizar QR",
+      "print_pdf": "Imprimir / Guardar PDF",
+      "close": "Cerrar",
+      "need_lost": "Para actualizar el QR primero debes reportarlo como extraviado.",
+      "qr_alt": "Código QR de {name}",
+      "loading_qr": "Generando vista del QR…",
+      "events_title": "Historial del gafete",
+      "no_events": "Todavía no hay eventos de gafetes.",
+      "event_labels": {
+        "issued": "Primer QR emitido",
+        "reported_lost": "Gafete reportado como extraviado",
+        "replaced": "QR reemplazado"
+      },
+      "confirm_issue_title": "¿Generar el primer QR?",
+      "confirm_issue_text": "Se emitirá el primer gafete de {name} y quedará listo para imprimir.",
+      "confirm_issue_accept": "Generar QR",
+      "confirm_lost_title": "¿Reportar el gafete como extraviado?",
+      "confirm_lost_text": "El gafete actual de {name} quedará marcado como extraviado. Después podrás actualizar el QR.",
+      "confirm_lost_accept": "Reportar extraviado",
+      "confirm_replace_title": "¿Actualizar el código QR?",
+      "confirm_replace_text": "Se invalidará el código anterior y se generará uno nuevo para {name}.",
+      "confirm_replace_accept": "Actualizar QR",
+      "success_issue_title": "Primer QR generado",
+      "success_issue_text": "El gafete ya está listo para imprimir.",
+      "success_lost_title": "Gafete reportado",
+      "success_lost_text": "Ahora puedes actualizar el código QR.",
+      "success_replace_title": "QR actualizado",
+      "success_replace_text": "El código anterior dejó de funcionar.",
+      "print_title": "Credencial de {name}",
+      "print_subtitle": "Control de asistencias",
+      "print_credential": "Gafete de identificación",
+      "print_valid": "Documento personal e intransferible",
+      "print_footer": "Documento generado por Changing",
+      "print_blocked": "El navegador bloqueó la ventana de impresión. Permite las ventanas emergentes e intenta de nuevo."
+    },
+    "import": {
+      "button": "Importación masiva",
+      "title": "Importación masiva de empleados",
+      "subtitle": "Sube la plantilla Excel para dar de alta varios empleados con su QR activo.",
+      "template_title": "Plantilla oficial",
+      "template_hint": "Descarga la plantilla, captura una fila por empleado y vuelve a subirla.",
+      "download_template": "Descargar plantilla Excel",
+      "downloading": "Descargando…",
+      "drop_title": "Selecciona o arrastra tu archivo Excel",
+      "drop_hint": "Formato .xlsx · máximo {max} empleados · 10 MB",
+      "choose_file": "Seleccionar archivo",
+      "remove_file": "Quitar archivo",
+      "file_required": "Selecciona un archivo Excel antes de continuar.",
+      "file_type": "El archivo debe tener extensión .xlsx.",
+      "submit": "Importar empleados",
+      "submitting": "Importando…",
+      "confirm_title": "¿Importar empleados desde {filename}?",
+      "confirm_text": "Se crearán los empleados del archivo, se generará su código y su QR quedará activo automáticamente. Si hay errores, no se importará ninguna fila.",
+      "confirm_accept": "Importar",
+      "success_title": "Importación completada",
+      "success_text": "Se importaron {count} empleados y sus QR quedaron activos.",
+      "error_title": "No se pudo completar la importación",
+      "rows_title": "Errores encontrados:",
+      "row_label": "Fila {row}",
+      "network": "No se pudo conectar con el servidor. Revisa tu conexión.",
+      "template_error": "No se pudo descargar la plantilla. Intenta de nuevo.",
+      "cancel": "Cancelar",
+      "file_too_large": "El archivo supera el tamaño máximo permitido (10 MB).",
+      "same_column": "Todos los errores están en la columna {column} ({field}).",
+      "table_row": "Fila",
+      "table_cell": "Celda",
+      "table_column": "Columna",
+      "table_error": "Error",
+      "fields": {
+        "employeeNumber": "Número de empleado",
+        "firstName": "Nombre",
+        "lastName": "Apellidos",
+        "rfc": "RFC",
+        "curp": "CURP",
+        "hireDate": "Fecha de ingreso"
+      },
+      "cells_summary": "Celdas con error: {cells}."
+    },
+    "qr_print": {
+      "button": "Imprimir Códigos",
+      "title": "Imprimir códigos QR",
+      "subtitle": "Selecciona a los empleados cuyos códigos quieres imprimir.",
+      "available_title": "Empleados disponibles",
+      "selected_title": "Empleados seleccionados",
+      "search_placeholder": "Buscar por nombre o número de empleado...",
+      "select_all": "Seleccionar todos",
+      "clear_selection": "Quitar selección",
+      "selected_count": "{count} seleccionados",
+      "employee_number": "No. empleado",
+      "employee_name": "Nombre completo",
+      "remove": "Quitar",
+      "generate": "Generar PDF",
+      "generating": "Generando PDF…",
+      "progress": "Generando códigos {done} de {total}…",
+      "page_size": "Tamaño de hoja",
+      "letter": "Carta",
+      "a4": "A4",
+      "success_title": "PDF generado",
+      "success_text": "Se descargó el PDF con {count} códigos QR.",
+      "error_title": "No se pudo generar el PDF",
+      "error_text": "Ocurrió un error al generar los códigos QR. Intenta de nuevo.",
+      "load_error": "No se pudieron cargar los empleados.",
+      "retry": "Reintentar",
+      "loading": "Cargando empleados…",
+      "empty_available": "No hay empleados que coincidan con la búsqueda.",
+      "empty_selected": "Aún no has seleccionado empleados.",
+      "select_employee": "Seleccionar a {name}",
+      "remove_employee": "Quitar a {name}"
+    }
+  },
+  "theme": {
+    "label": "Cambiar ambientación",
+    "dark": "Ambientación oscura",
+    "light": "Ambientación clara"
+  },
+  "table": {
+    "pagination": {
+      "showing": "Mostrando {from}–{to} de {total}",
+      "label": "Paginación de la tabla",
+      "previous": "Página anterior",
+      "next": "Página siguiente",
+      "page": "Página {page}"
+    }
+  },
+  "attendance_report": {
+    "button": "Generar reporte",
+    "title": "Reporte de asistencias",
+    "subtitle": "Elige el periodo que quieres descargar en Excel.",
+    "period_type": "Tipo de reporte",
+    "day": "Día",
+    "fortnight": "Quincena",
+    "month": "Mes",
+    "day_label": "Día del reporte",
+    "month_label": "Mes",
+    "fortnight_label": "Quincena",
+    "first_half": "Primera quincena (1 al 15)",
+    "second_half": "Segunda quincena (16 al último día)",
+    "range_label": "Rango de días",
+    "range_hint": "Puedes ajustar los días dentro de la quincena o el mes seleccionado.",
+    "from": "Desde",
+    "to": "Hasta",
+    "summary_day": "Se incluirán las checadas del {date}.",
+    "summary_range": "Se incluirán las checadas del {from} al {to}.",
+    "report_hint": "El archivo incluye el detalle de checadas y un resumen por empleado.",
+    "generating": "Generando Excel…",
+    "generate": "Generar Excel",
+    "success_title": "Reporte generado",
+    "success_text": "El archivo se descargó correctamente.",
+    "error_title": "No se pudo generar el reporte",
+    "error_text": "Ocurrió un error al generar el archivo. Intenta de nuevo.",
+    "validation": {
+      "date_required": "Selecciona un día para el reporte.",
+      "month_required": "Selecciona un mes.",
+      "range_required": "Selecciona el rango de días.",
+      "range_invalid": "La fecha final no puede ser anterior a la inicial.",
+      "range_outside": "El rango debe estar dentro del periodo seleccionado."
+    }
+  },
+  "superadmin": {
+    "eyebrow": "Modo superadministrador",
+    "title": "Control de módulos",
+    "subtitle": "Decide qué módulos están disponibles para los demás roles.",
+    "badge": "Solo superadministradores",
+    "warning_title": "Importante",
+    "warning_text": "Al apagar un módulo, los demás roles dejarán de verlo y no podrán abrirlo ni escribiendo la dirección. Tú seguirás viéndolo y podrás encenderlo cuando quieras.",
+    "active_count": "{active} de {total} módulos activos",
+    "status_on": "Encendido",
+    "status_off": "Apagado",
+    "turn_on": "Encender",
+    "turn_off": "Apagar",
+    "confirm_off_title": "¿Apagar {module}?",
+    "confirm_off_text": "Los demás roles dejarán de ver este módulo y no podrán abrirlo por URL. Tú seguirás teniendo acceso y podrás encenderlo nuevamente.",
+    "confirm_off_accept": "Apagar módulo",
+    "confirm_on_title": "¿Encender {module}?",
+    "confirm_on_text": "El módulo volverá a estar disponible para los roles que accedan al panel.",
+    "confirm_on_accept": "Encender módulo",
+    "success_off_title": "Módulo apagado",
+    "success_off_text": "{module} dejó de estar visible para los demás roles.",
+    "success_on_title": "Módulo encendido",
+    "success_on_text": "{module} volvió a estar disponible para todos los roles.",
+    "error_title": "No se pudo cambiar el módulo",
+    "error_text": "Ocurrió un error al guardar el cambio. Intenta de nuevo.",
+    "loading": "Cargando módulos…",
+    "note_always_on": "El panel y este modo de superadministrador siempre están disponibles."
+  },
+  "date_picker": {
+    "select_date": "Selecciona una fecha",
+    "select_month": "Selecciona un mes",
+    "today": "Hoy",
+    "current_month": "Mes actual",
+    "clear": "Limpiar",
+    "previous_month": "Mes anterior",
+    "next_month": "Mes siguiente",
+    "previous_year": "Año anterior",
+    "next_year": "Año siguiente",
+    "time": "Hora"
+  }
+}
