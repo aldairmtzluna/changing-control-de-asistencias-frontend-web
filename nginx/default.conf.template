@@ -26,7 +26,7 @@ server {
 
     # Proxy del API. BACKEND_URL debe ser la URL del backend SIN slash final.
     location /api/ {
-        proxy_pass ${BACKEND_URL};
+        proxy_pass ${BACKEND_URL}/;
         proxy_http_version 1.1;
 
         proxy_set_header Host $proxy_host;
