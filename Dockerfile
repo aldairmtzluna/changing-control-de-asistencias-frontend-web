@@ -47,8 +47,9 @@ FROM nginxinc/nginx-unprivileged:1.27-alpine
 
 ENV PORT=8080
 
-COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
-COPY --chmod=755 nginx/docker-entrypoint.sh /usr/local/bin/changing-entrypoint.sh
+COPY nginx/docker-entrypoint.sh /usr/local/bin/changing-entrypoint.sh
+# Le da permisos de ejecución explícitamente
+RUN chmod +x /usr/local/bin/changing-entrypoint.sh
 
 COPY --from=build /app/dist /usr/share/nginx/html
 
