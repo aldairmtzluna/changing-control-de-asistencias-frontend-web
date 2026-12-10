@@ -1,0 +1,26 @@
+# Dependencias y artefactos generados
+node_modules
+dist
+dist-ssr
+build
+coverage
+.vite
+*.tsbuildinfo
+
+# Configuración local y secretos
+.env
+.env.*
+*.local
+_vite.log
+*.log
+
+# Historial, editores y documentación local
+.git
+.gitignore
+.vscode
+.idea
+*.pdf
+*.docx
+*.xlsx
+*.csv
+README.md

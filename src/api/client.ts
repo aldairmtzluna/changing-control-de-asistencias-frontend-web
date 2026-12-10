@@ -21,9 +21,27 @@ declare const __API_URL__: string;
 declare const __API_KEY__: string;
 declare const __API_USER_AGENT__: string;
 
-const BASE_URL = __API_URL__;
-const API_KEY = __API_KEY__;
-const USER_AGENT = __API_USER_AGENT__;
+type RuntimeConfig = {
+  apiUrl?: string;
+  apiKey?: string;
+  apiUserAgent?: string;
+};
+
+declare global {
+  interface Window {
+    __CHANGING_CONFIG__?: RuntimeConfig;
+  }
+}
+
+// En el contenedor, nginx genera /config.js con las variables de Cloud Run.
+// En desarrollo, el archivo público está vacío y se usan las constantes de
+// Vite que vienen del .env local.
+const runtimeConfig =
+  typeof window !== 'undefined' ? window.__CHANGING_CONFIG__ : undefined;
+
+const BASE_URL = runtimeConfig?.apiUrl || __API_URL__;
+const API_KEY = runtimeConfig?.apiKey || __API_KEY__;
+const USER_AGENT = runtimeConfig?.apiUserAgent || __API_USER_AGENT__;
 
 const TOKEN_KEY = 'changing.token';
 
