@@ -1,0 +1,12 @@
+steps:
+- name: 'gcr.io/cloud-builders/docker'
+  args:
+  - 'build'
+  - '-t'
+  - 'northamerica-south1-docker.pkg.dev/changing-web/cloud-run-source-deploy/changing-frontend:latest'
+  - '--build-arg=VITE_API_URL=https://changing-web-control-de-asistencias-backend-576040738904.northamerica-south1.run.app'
+  - '--build-arg=VITE_API_KEY=DDW)NHubr7%U$ZOIQBUL))EJlkZcgDPf!mT3yg.V'
+  - '--build-arg=VITE_API_USER_AGENT=CHG-MX-DBRN'
+  - '.'
+images:
+- 'northamerica-south1-docker.pkg.dev/changing-web/cloud-run-source-deploy/changing-frontend:latest'
