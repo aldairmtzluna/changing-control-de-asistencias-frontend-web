@@ -22,6 +22,13 @@ FROM node:22-bookworm-slim AS build
 
 WORKDIR /app
 
+ARG VITE_API_URL
+ARG VITE_API_KEY
+ARG VITE_API_USER_AGENT
+ENV VITE_API_URL=$VITE_API_URL
+ENV VITE_API_KEY=$VITE_API_KEY
+ENV VITE_API_USER_AGENT=$VITE_API_USER_AGENT
+
 COPY package.json package-lock.json ./
 # npm 10 de la imagen no acepta el lockfile actual porque omite dos
 # dependencias opcionales de wasm. npm install las resuelve dentro del build.
