@@ -47,13 +47,19 @@ FROM nginxinc/nginx-unprivileged:1.27-alpine
 
 ENV PORT=8080
 
+# Cambiamos a root temporalmente para evitar el error de chmod
+USER root
 COPY nginx/docker-entrypoint.sh /usr/local/bin/changing-entrypoint.sh
-# Le da permisos de ejecución explícitamente
 RUN chmod +x /usr/local/bin/changing-entrypoint.sh
+
+# Copiamos la plantilla de Nginx (el script la usará para generar la config final)
+COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
+
+# Volvemos al usuario sin privilegios
+USER 101
 
 COPY --from=build /app/dist /usr/share/nginx/html
 
 EXPOSE 8080
-
 ENTRYPOINT ["/usr/local/bin/changing-entrypoint.sh"]
 CMD ["nginx", "-g", "daemon off;"]

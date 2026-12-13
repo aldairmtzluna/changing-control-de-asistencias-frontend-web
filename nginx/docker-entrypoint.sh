@@ -1,12 +1,11 @@
 #!/bin/sh
 set -eu
 
-: "${BACKEND_URL:?Define BACKEND_URL, por ejemplo https://changing-backend-xxxx.run.app}"
+: "${BACKEND_URL:?Define BACKEND_URL}"
 : "${API_KEY:?Define API_KEY}"
 : "${API_USER_AGENT:?Define API_USER_AGENT}"
 
-# La configuración se sirve como /config.js. Así la API key no se incrusta
-# durante el build y puede cambiarse sin reconstruir la imagen.
+# 1. Generar config.js
 cat > /tmp/changing-config.js <<EOF
 window.__CHANGING_CONFIG__ = {
   apiUrl: "${API_URL:-}",
@@ -15,4 +14,9 @@ window.__CHANGING_CONFIG__ = {
 };
 EOF
 
+# 2. Reemplazar las variables en la configuración de Nginx (PORT y BACKEND_URL)
+export PORT="${PORT:-8080}"
+envsubst '${PORT} ${BACKEND_URL}' < /etc/nginx/templates/default.conf.template > /etc/nginx/conf.d/default.conf
+
+# 3. Arrancar Nginx
 exec /docker-entrypoint.sh "$@"
