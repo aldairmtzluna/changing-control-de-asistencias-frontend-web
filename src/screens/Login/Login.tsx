@@ -142,17 +142,22 @@ export function Login() {
 
     setSubmitting(true);
     try {
-      await login(identifier.trim(), password);
+      const sessionUser = await login(identifier.trim(), password);
+      const mustChange = Boolean(
+        sessionUser.must_change_password || sessionUser.password_expired,
+      );
 
       await alert.alert({
         tone: 'success',
         title: t('login.alerts.success_title'),
-        text: t('login.alerts.success_text'),
+        text: mustChange
+          ? t('changePassword.login_notice')
+          : t('login.alerts.success_text'),
         acceptLabel: t('alert.accept'),
         autoCloseMs: 1800,
       });
 
-      navigate('/home', { replace: true });
+      navigate(mustChange ? '/change-password' : '/home', { replace: true });
     } catch (error) {
       const code = error instanceof ApiError ? error.code : 'UNKNOWN';
       const mapped = ALERT_BY_CODE[code];

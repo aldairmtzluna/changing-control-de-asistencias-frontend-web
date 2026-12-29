@@ -89,6 +89,16 @@ const employeeReference: AdminReferenceSource = {
   label: (row) => employeeName(row),
 };
 
+const activeEmployeeReference: AdminReferenceSource = {
+  key: 'employeesActive',
+  endpoint: '/api/employees-admin?limit=200&status=active',
+  label: (row) => {
+    const number = String(row.employee_number ?? '').trim();
+    const name = employeeName(row);
+    return number ? `${number} · ${name}` : name;
+  },
+};
+
 const roleReference: AdminReferenceSource = {
   key: 'roles',
   endpoint: '/api/roles?limit=200&status=active',
@@ -258,7 +268,7 @@ const usersConfig: ResourceConfig = {
   subtitleKey: 'admin.modules.users.subtitle',
   icon: IconUsers,
   endpoint: '/api/admin/users',
-  references: [roleReference],
+  references: [roleReference, activeEmployeeReference],
   canPurge: false,
   columns: [
     {
@@ -287,6 +297,14 @@ const usersConfig: ResourceConfig = {
       key: 'phone',
       labelKey: 'admin.fields.phone',
       render: (row) => String(row.phone ?? '—'),
+    },
+    {
+      key: 'employee_id',
+      labelKey: 'admin.fields.employee_link',
+      render: (row, ctx) =>
+        row.employee_id
+          ? String(row.employee_name ?? ctx.refLabel('employeesActive', row.employee_id))
+          : '—',
     },
     {
       key: 'last_login_at',
@@ -322,8 +340,9 @@ const usersConfig: ResourceConfig = {
       key: 'email',
       labelKey: 'admin.fields.email',
       type: 'email',
-      required: true,
       maxLength: 160,
+      fullWidth: true,
+      helpKey: 'admin.help.email_optional',
     },
     { key: 'phone', labelKey: 'admin.fields.phone', type: 'tel', maxLength: 30 },
     {
@@ -334,14 +353,22 @@ const usersConfig: ResourceConfig = {
       maxLength: 80,
     },
     {
+      key: 'employee_id',
+      labelKey: 'admin.fields.employee_link',
+      type: 'select',
+      reference: 'employeesActive',
+      numeric: true,
+      fullWidth: true,
+      helpKey: 'admin.help.employee_link',
+    },
+    {
       key: 'password',
       labelKey: 'admin.fields.password',
       type: 'password',
       requiredOnCreate: true,
       maxLength: 128,
       fullWidth: true,
-      helpKey: 'admin.help.password_edit',
-      helpOnEdit: true,
+      helpKey: 'admin.help.password_policy',
     },
   ],
   details: [
@@ -351,6 +378,7 @@ const usersConfig: ResourceConfig = {
     { key: 'phone', labelKey: 'admin.fields.phone' },
     { key: 'user', labelKey: 'admin.fields.username' },
     { key: 'role_id', labelKey: 'admin.fields.role', reference: 'roles' },
+    { key: 'employee_id', labelKey: 'admin.fields.employee_link', reference: 'employeesActive' },
     { key: 'photo_url', labelKey: 'admin.fields.photo_url' },
     { key: 'last_login_at', labelKey: 'admin.fields.last_login', type: 'datetime-local' },
     { key: 'created_at', labelKey: 'admin.fields.created_at', type: 'datetime-local' },

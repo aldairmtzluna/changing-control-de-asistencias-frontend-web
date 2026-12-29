@@ -53,12 +53,15 @@ export function AdminLayout({ active, children }: AdminLayoutProps) {
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const sidebarRef = useRef<HTMLElement>(null);
+  const isEmployee = user?.role.slug === 'employee';
 
   const current = adminNavItem(active);
 
   const visibleGroups = ADMIN_NAV_GROUPS.map((group) => ({
     ...group,
     items: group.items.filter((item) => {
+      if (isEmployee) return item.key === 'employee-portal';
+      if (item.key === 'employee-portal') return isSuperAdmin;
       if (item.key === 'home') return true;
       if (item.key === 'superadmin') return isSuperAdmin;
       if (!modulesReady) return false;
@@ -98,7 +101,7 @@ export function AdminLayout({ active, children }: AdminLayoutProps) {
     });
 
     if (!confirmed) return;
-    logout();
+    await logout();
     navigate('/login', { replace: true });
   }
 
@@ -125,8 +128,8 @@ export function AdminLayout({ active, children }: AdminLayoutProps) {
           <button
             type="button"
             className={styles.brand}
-            onClick={() => navigate('/home')}
-            title={t('admin.nav.dashboard')}
+            onClick={() => navigate(isEmployee ? '/my-space' : '/home')}
+            title={isEmployee ? t('employeePortal.nav_label') : t('admin.nav.dashboard')}
           >
             <img src="/changing-logo.png" alt="" className={styles.logo} />
             <span className={styles.brandText}>
@@ -138,8 +141,12 @@ export function AdminLayout({ active, children }: AdminLayoutProps) {
           <span className={styles.brandDivider} aria-hidden="true" />
 
           <div className={styles.currentModule}>
-            <span className={styles.currentEyebrow}>{t('admin.shell.admin')}</span>
-            <span className={styles.currentLabel}>{t(current.labelKey)}</span>
+            <span className={styles.currentEyebrow}>
+              {isEmployee ? t('employeePortal.eyebrow') : t('admin.shell.admin')}
+            </span>
+            <span className={styles.currentLabel}>
+              {isEmployee ? t('employeePortal.nav_label') : t(current.labelKey)}
+            </span>
           </div>
 
           <div className={styles.topbarRight}>
@@ -195,8 +202,14 @@ export function AdminLayout({ active, children }: AdminLayoutProps) {
           className={`${styles.sidebar} ${menuOpen ? styles.sidebarOpen : ''}`}
         >
           <div className={styles.sidebarIntro}>
-            <span className={styles.sidebarEyebrow}>{t('admin.shell.workspace')}</span>
-            <p className={styles.sidebarText}>{t('admin.shell.workspace_text')}</p>
+            <span className={styles.sidebarEyebrow}>
+              {isEmployee ? t('employeePortal.eyebrow') : t('admin.shell.workspace')}
+            </span>
+            <p className={styles.sidebarText}>
+              {isEmployee
+                ? t('employeePortal.sidebar_text')
+                : t('admin.shell.workspace_text')}
+            </p>
           </div>
 
           <nav className={styles.nav} aria-label={t('admin.nav.label')}>
@@ -227,7 +240,11 @@ export function AdminLayout({ active, children }: AdminLayoutProps) {
                       <span className={styles.navIcon}>
                         <Icon size={17} />
                       </span>
-                      <span className={styles.navItemLabel}>{t(item.labelKey)}</span>
+                      <span className={styles.navItemLabel}>
+                        {isEmployee && item.key === 'employee-portal'
+                          ? t('employeePortal.nav_label')
+                          : t(item.labelKey)}
+                      </span>
                       {disabled ? (
                         <span className={styles.navDisabledBadge}>
                           {t('superadmin.status_off')}

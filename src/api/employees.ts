@@ -9,12 +9,14 @@ import { api, apiBlob, apiEventStream, apiUpload } from './client';
 export type Employee = {
   id: number;
   uuid: string;
+  user_id: number | null;
   employee_code: string | null;
   employee_number: string | null;
   first_name: string;
   last_name: string;
   rfc: string | null;
   curp: string | null;
+  imss_number: string | null;
   email: string | null;
   phone: string | null;
   photo_url: string | null;
@@ -52,13 +54,13 @@ export type Position = {
 };
 
 export type EmployeePayload = {
-  employee_number: string;
   first_name: string;
   last_name: string;
-  rfc: string;
-  curp: string;
-  email: string;
-  phone: string;
+  rfc?: string | null;
+  curp?: string | null;
+  imss_number?: string | null;
+  email?: string | null;
+  phone?: string | null;
   position_id: number;
   hire_date?: string | null;
   photo_url?: string | null;
@@ -395,6 +397,7 @@ export type EmployeeImportRowResult = {
   employee_number: string;
   full_name: string;
   employee_code: string;
+  username?: string;
   qr_url: string;
 };
 

@@ -7,10 +7,9 @@ import { defineConfig } from 'vite'
 /**
  * Lee una variable de un archivo .env sin expandir `$`.
  *
- * Vite (y dotenv, que usa por dentro) interpretan `$VAR` dentro de los valores
- * y sustituyen la variable. La API key de este proyecto contiene un `$`, así
- * que pasar por ese mecanismo la corrompe. Aquí se lee el archivo a mano y se
- * toma el valor tal como está escrito.
+ * Vite (y dotenv, que usa por dentro) pueden interpretar `$VAR` dentro de los
+ * valores. La API key se lee a mano para conservarla exacta y sólo se usa en
+ * el proxy del servidor de desarrollo; nunca se define en el bundle.
  */
 function readEnvRaw(file: string, key: string): string {
   try {
@@ -43,13 +42,20 @@ export default defineConfig(() => {
   // Vacío significa mismo origen: Vite reenvía /api al backend local.
   // Así funciona en localhost, desde otro dispositivo o desde un túnel.
   const apiUrl = readEnvRaw('.env', 'VITE_API_URL')
-  const apiKey = readEnvRaw('.env', 'VITE_API_KEY')
-  const apiUserAgent = readEnvRaw('.env', 'VITE_API_USER_AGENT')
+  const apiKey = readEnvRaw('.env', 'API_KEY')
+  const apiUserAgent = readEnvRaw('.env', 'API_USER_AGENT')
+
+  // Estas cabeceras se agregan del lado del servidor de desarrollo. Nunca
+  // llegan al navegador ni al bundle.
+  const proxyHeaders = apiKey
+    ? { 'x-api-key': apiKey, 'x-user-agent': apiUserAgent }
+    : undefined
 
   const proxy = {
     '/api': {
       target: 'http://127.0.0.1:4000',
       changeOrigin: true,
+      headers: proxyHeaders,
     },
     '/health': {
       target: 'http://127.0.0.1:4000',
@@ -61,8 +67,6 @@ export default defineConfig(() => {
     plugins: [react()],
     define: {
       __API_URL__: JSON.stringify(apiUrl),
-      __API_KEY__: JSON.stringify(apiKey),
-      __API_USER_AGENT__: JSON.stringify(apiUserAgent),
     },
     server: {
       host: true,

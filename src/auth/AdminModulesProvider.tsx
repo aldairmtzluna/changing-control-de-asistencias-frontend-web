@@ -55,6 +55,9 @@ export function AdminModulesProvider({ children }: { children: ReactNode }) {
   const mounted = useRef(false);
 
   const isSuperAdmin = user?.role.slug === 'superadmin';
+  const mustChangePassword = Boolean(
+    user?.must_change_password || user?.password_expired,
+  );
   const ready =
     state === 'authenticated' ? loadedFor === user?.uuid : true;
 
@@ -68,6 +71,12 @@ export function AdminModulesProvider({ children }: { children: ReactNode }) {
 
       const userId = user?.uuid;
       if (!userId) return;
+
+      if (mustChangePassword) {
+        setModules(allEnabled());
+        setLoadedFor(userId);
+        return;
+      }
 
       if (initial) setLoadedFor(null);
 
@@ -84,7 +93,7 @@ export function AdminModulesProvider({ children }: { children: ReactNode }) {
         setLoadedFor(userId);
       }
     },
-    [state, user?.uuid],
+    [mustChangePassword, state, user?.uuid],
   );
 
   useEffect(() => {
