@@ -32,7 +32,8 @@
         "operation": "Operación",
         "audit": "Auditoría"
       },
-      "superadmin": "Superadministrador"
+      "superadmin": "Superadministrador",
+      "employeePortal": "Portal de empleados"
     },
     "modules": {
       "title": "Módulos administrativos",
@@ -97,6 +98,11 @@
         "title": "Control de módulos",
         "subtitle": "Enciende o apaga los módulos del panel administrativo.",
         "description": "Módulos y accesos del panel."
+      },
+      "employeePortal": {
+        "title": "Portal de empleados",
+        "subtitle": "Consulta checadas, notificaciones y gafete QR de un empleado.",
+        "description": "Checadas, avisos y gafete del empleado."
       }
     },
     "actions": {
@@ -159,10 +165,14 @@
       "phone_invalid": "Ingresa un teléfono válido",
       "url_invalid": "Ingresa una URL válida",
       "too_long": "Máximo {max} caracteres",
-      "password_short": "La contraseña debe tener al menos 8 caracteres"
+      "password_short": "La contraseña debe tener al menos 8 caracteres",
+      "password_weak": "La contraseña debe tener al menos 8 caracteres, una mayúscula, una minúscula, un número y un carácter especial"
     },
     "help": {
-      "password_edit": "Déjala vacía para conservar la contraseña actual."
+      "password_edit": "Déjala vacía para conservar la contraseña actual.",
+      "password_policy": "Mínimo 8 caracteres con mayúscula, minúscula, número y carácter especial. Al editar, déjala vacía para conservar la contraseña actual.",
+      "email_optional": "Opcional. Puedes dejar este campo vacío.",
+      "employee_link": "Opcional. Un usuario sólo puede tener un empleado asociado; déjalo vacío si no aplica."
     },
     "confirm": {
       "create_title": "¿Crear registro en {module}?",
@@ -202,6 +212,7 @@
       "last_name": "Apellidos",
       "user": "Usuario",
       "username": "Nombre de usuario",
+      "employee_link": "Empleado vinculado",
       "email": "Correo electrónico",
       "phone": "Teléfono",
       "photo_url": "URL de fotografía",
@@ -408,7 +419,7 @@
     "subtitle": "Administra la plantilla, sus horarios y su asistencia.",
     "back_home": "Volver al panel",
     "new_employee": "Nuevo empleado",
-    "search_placeholder": "Buscar por nombre, número, correo o puesto…",
+    "search_placeholder": "Buscar por nombre, número, RFC, CURP o puesto…",
     "loading": "Cargando empleados…",
     "tabs": {
       "active": "Activos",
@@ -424,9 +435,12 @@
       "last_name": "Apellidos",
       "email": "Correo",
       "phone": "Teléfono",
+      "rfc": "RFC",
+      "curp": "CURP",
       "position": "Puesto",
       "actions": "Acciones",
-      "sort_by": "Ordenar por {column}"
+      "sort_by": "Ordenar por {column}",
+      "imss": "Núm. IMSS"
     },
     "no_value": "—",
     "actions": {
@@ -466,7 +480,8 @@
       "badge_active": "Activo",
       "badge_lost": "Reportado como extraviado",
       "no_supervisor": "Sin supervisor",
-      "close": "Cerrar"
+      "close": "Cerrar",
+      "imss": "Núm. IMSS"
     },
     "form": {
       "create_title": "Nuevo empleado",
@@ -480,11 +495,14 @@
       "rfc_placeholder": "Ej. ABCD010101XXX",
       "curp": "CURP",
       "curp_placeholder": "Ej. ABCD010101HDFRRN01",
-      "email": "Correo electrónico",
+      "email": "Correo electrónico (opcional)",
       "phone": "Teléfono (opcional)",
       "position": "Puesto",
       "position_placeholder": "Selecciona un puesto",
       "hire_date": "Fecha de ingreso (opcional)",
+      "hire_date_auto": "Fecha de ingreso (automática)",
+      "extra_note": "Puesto Extra: los puestos que terminan en \"Extra\" no crean cuenta de usuario ni solicitan RFC, CURP, correo o teléfono. La fecha de ingreso se asigna con la fecha en curso.",
+      "user_auto_help": "Al registrar al empleado se creará automáticamente su cuenta de usuario con rol Empleado; la contraseña inicial será su nombre de usuario.",
       "cancel": "Cancelar",
       "save": "Guardar empleado",
       "saving": "Guardando…",
@@ -497,7 +515,13 @@
       "phone_invalid": "Ingresa un teléfono válido",
       "position_required": "Selecciona un puesto",
       "number_too_long": "Máximo 30 caracteres",
-      "name_too_long": "Máximo 80 caracteres"
+      "name_too_long": "Máximo 80 caracteres",
+      "user": "Cuenta de usuario (opcional)",
+      "user_placeholder": "Sin cuenta vinculada",
+      "user_help": "Vincula este empleado a una cuenta para que pueda entrar a Mi espacio.",
+      "imss": "Número de Seguridad Social (IMSS)",
+      "imss_placeholder": "Opcional, máximo 20 caracteres",
+      "imss_too_long": "Máximo 20 caracteres"
     },
     "confirm": {
       "deactivate_title": "¿Desactivar a {name}?",
@@ -544,7 +568,10 @@
       "employee_number_duplicate": "Ya existe un empleado con ese número.",
       "position_not_found": "El puesto ya no está disponible.",
       "inactive": "El empleado está inactivo. Reactívalo para continuar.",
-      "unknown": "Ocurrió un error inesperado. Intenta de nuevo."
+      "unknown": "Ocurrió un error inesperado. Intenta de nuevo.",
+      "user_invalid": "La cuenta de usuario seleccionada no es válida.",
+      "user_not_found": "La cuenta de usuario seleccionada no existe o está inactiva.",
+      "user_already_linked": "Esa cuenta de usuario ya está vinculada a otro empleado."
     },
     "schedules": {
       "title": "Horarios de {name}",
@@ -741,7 +768,7 @@
       "title": "Importación masiva de empleados",
       "subtitle": "Sube la plantilla Excel para dar de alta varios empleados con su QR activo.",
       "template_title": "Plantilla oficial",
-      "template_hint": "Descarga la plantilla, captura una fila por empleado y vuelve a subirla.",
+      "template_hint": "Descarga la plantilla, captura una fila por empleado (Núm. IMSS opcional) y vuelve a subirla.",
       "download_template": "Descargar plantilla Excel",
       "downloading": "Descargando…",
       "drop_title": "Selecciona o arrastra tu archivo Excel",
@@ -753,10 +780,10 @@
       "submit": "Importar empleados",
       "submitting": "Importando…",
       "confirm_title": "¿Importar empleados desde {filename}?",
-      "confirm_text": "Se crearán los empleados del archivo, se generará su código y su QR quedará activo automáticamente. Si hay errores, no se importará ninguna fila.",
+      "confirm_text": "Se crearán los empleados del archivo con el puesto Stage Hand, su cuenta de usuario con rol Empleado, su código y su QR activo. El número de empleado se generará automáticamente. Si hay errores, no se importará ninguna fila.",
       "confirm_accept": "Importar",
       "success_title": "Importación completada",
-      "success_text": "Se importaron {count} empleados y sus QR quedaron activos.",
+      "success_text": "Se importaron {count} empleados; sus cuentas y códigos QR quedaron activos.",
       "error_title": "No se pudo completar la importación",
       "rows_title": "Errores encontrados:",
       "row_label": "Fila {row}",
@@ -775,7 +802,8 @@
         "lastName": "Apellidos",
         "rfc": "RFC",
         "curp": "CURP",
-        "hireDate": "Fecha de ingreso"
+        "hireDate": "Fecha de ingreso",
+        "imssNumber": "Núm. IMSS"
       },
       "cells_summary": "Celdas con error: {cells}."
     },
@@ -897,5 +925,176 @@
     "previous_year": "Año anterior",
     "next_year": "Año siguiente",
     "time": "Hora"
+  },
+  "employeePortal": {
+    "nav_label": "Mi espacio",
+    "eyebrow": "Portal de empleados",
+    "title": "Mi espacio",
+    "admin_title": "Portal de empleados",
+    "subtitle": "Consulta tus checadas, notificaciones y gafete QR.",
+    "admin_subtitle": "Selecciona un empleado para administrar sus checadas, notificaciones y gafete QR.",
+    "sidebar_text": "Tu información personal de asistencia, avisos y gafete.",
+    "loading": "Cargando tu espacio…",
+    "no_profile": "Tu cuenta no está vinculada a un empleado activo. Contacta al administrador.",
+    "select_employee": "Empleado",
+    "select_employee_placeholder": "Selecciona un empleado",
+    "errors": {
+      "title": "No se pudo completar la acción",
+      "load": "No se pudo cargar la información.",
+      "badge": "No se pudo actualizar el gafete.",
+      "notification": "No se pudo completar la acción con la notificación."
+    },
+    "cards": {
+      "employee": "Empleado",
+      "scans": "Checadas",
+      "late": "{count} con retardo",
+      "notifications": "Sin leer",
+      "unread": "notificaciones pendientes",
+      "badge": "Gafete"
+    },
+    "tabs": {
+      "scans": "Mis escaneos",
+      "notifications": "Notificaciones",
+      "badge": "Mi gafete QR"
+    },
+    "scans": {
+      "title": "Mis escaneos",
+      "subtitle": "Historial de checadas registradas en los kioscos.",
+      "count": "{count} registros",
+      "empty": "Todavía no tienes checadas registradas.",
+      "date": "Fecha y hora",
+      "movement": "Movimiento",
+      "status": "Estado",
+      "kiosk": "Kiosco",
+      "notes": "Notas"
+    },
+    "notifications": {
+      "title": "Notificaciones recibidas",
+      "subtitle": "Avisos enviados a tu cuenta.",
+      "mark_all": "Marcar todas como leídas",
+      "create_title": "Enviar notificación al empleado",
+      "title_placeholder": "Título de la notificación",
+      "type_placeholder": "Tipo (general, aviso, etc.)",
+      "body_placeholder": "Escribe el mensaje…",
+      "send": "Enviar notificación",
+      "sending": "Enviando…",
+      "no_user": "Este empleado no tiene una cuenta de usuario vinculada.",
+      "empty": "No tienes notificaciones por ahora.",
+      "read": "Leída",
+      "mark_read": "Marcar como leída",
+      "sent_title": "Notificación enviada",
+      "sent_text": "El aviso llegó al empleado seleccionado."
+    },
+    "badge": {
+      "title": "Mi gafete QR",
+      "subtitle": "Consulta tu código, repórtalo si lo extraviaste y solicita uno nuevo.",
+      "status_pending": "Pendiente de emisión",
+      "status_active": "Activo",
+      "status_lost": "Reportado como extraviado",
+      "qr_alt": "Código QR del empleado",
+      "no_qr": "QR no disponible",
+      "code": "Código del gafete",
+      "no_position": "Sin puesto asignado",
+      "status_label": "Estado",
+      "issue_count": "Emisiones",
+      "last_issued": "Última emisión",
+      "reported_lost": "Reportado como extraviado",
+      "report_lost": "Reportar QR extraviado",
+      "request_replacement": "Solicitar nuevo QR",
+      "pending_help": "Tu gafete aún no ha sido emitido. Contacta al administrador.",
+      "history": "Historial del gafete",
+      "confirm_lost_title": "¿Reportar tu QR como extraviado?",
+      "confirm_lost_text": "El código actual quedará marcado como extraviado y podrás solicitar un reemplazo.",
+      "confirm_lost_accept": "Reportar extraviado",
+      "lost_success_title": "QR reportado como extraviado",
+      "lost_success_text": "Ya puedes solicitar un nuevo código QR.",
+      "confirm_replace_title": "¿Solicitar un nuevo QR?",
+      "confirm_replace_text": "Se generará un código nuevo y el código anterior dejará de funcionar.",
+      "confirm_replace_accept": "Solicitar nuevo QR",
+      "replace_success_title": "Nuevo QR generado",
+      "replace_success_text": "Tu gafete ya tiene un código nuevo."
+    }
+  },
+  "changePassword": {
+    "eyebrow": "Seguridad de la cuenta",
+    "eyebrow_forced": "Actualización obligatoria",
+    "title": "Cambiar contraseña",
+    "title_forced": "Actualiza tu contraseña",
+    "subtitle_optional": "Elige una contraseña nueva que cumpla la política de seguridad.",
+    "subtitle_first": "Estás usando una contraseña inicial generada automáticamente. Por seguridad debes cambiarla antes de continuar.",
+    "subtitle_expired": "Tu contraseña cumplió su vigencia de 60 días. Debes actualizarla para continuar.",
+    "expires_at": "Tu contraseña vence el {date}.",
+    "current": "Contraseña actual",
+    "new": "Contraseña nueva",
+    "confirm": "Confirmar contraseña nueva",
+    "current_required": "Escribe tu contraseña actual",
+    "new_required": "Escribe tu contraseña nueva",
+    "confirm_required": "Confirma tu contraseña nueva",
+    "policy": "La contraseña debe tener al menos 8 caracteres e incluir una mayúscula, una minúscula, un número y un carácter especial",
+    "mismatch": "Las contraseñas no coinciden",
+    "same_as_current": "La nueva contraseña debe ser distinta a la actual",
+    "current_incorrect": "La contraseña actual es incorrecta",
+    "show_password": "Mostrar contraseñas",
+    "submit": "Actualizar contraseña",
+    "submitting": "Actualizando…",
+    "success_title": "Contraseña actualizada",
+    "success_text": "Tu contraseña se actualizó correctamente.",
+    "error_title": "No se pudo actualizar la contraseña",
+    "error_text": "Ocurrió un error al actualizar la contraseña. Intenta de nuevo.",
+    "login_notice": "Debes actualizar tu contraseña para continuar.",
+    "policy_title": "Requisitos de la contraseña",
+    "rule_length": "Al menos 8 caracteres",
+    "rule_uppercase": "Una letra mayúscula",
+    "rule_lowercase": "Una letra minúscula",
+    "rule_number": "Un número",
+    "rule_special": "Un carácter especial"
+  },
+  "notifications": {
+    "eyebrow": "Centro de notificaciones",
+    "title": "Notificaciones",
+    "subtitle": "Avisos generados automáticamente por la actividad de empleados, horarios y gafetes.",
+    "unread_count": "notificaciones sin leer",
+    "loading": "Cargando notificaciones…",
+    "empty": "No tienes notificaciones por ahora.",
+    "mark_read": "Marcar como leída",
+    "update_password": "Actualizar contraseña",
+    "update_password_title": "Actualiza tu contraseña",
+    "update_password_text": "Cambia tu contraseña ahora para no perder el acceso.",
+    "confirm_attendance": "Confirmar asistencia",
+    "confirm_attendance_title": "Confirma tu asistencia al llamado",
+    "confirm_attendance_text": "Activa el interruptor para confirmar que asistirás al llamado de horario.",
+    "confirmed": "Asistencia confirmada",
+    "pending_confirmation": "Pendiente de confirmar",
+    "confirmed_at": "Confirmada el {date}",
+    "errors": {
+      "load": "No se pudieron cargar las notificaciones."
+    },
+    "detail": {
+      "title": "Detalle de notificación",
+      "subtitle": "Información completa del aviso recibido.",
+      "close": "Cerrar",
+      "type": "Tipo",
+      "date": "Fecha",
+      "status": "Estado",
+      "read": "Leída",
+      "unread": "No leída",
+      "attendance": "Asistencia al llamado"
+    },
+    "types": {
+      "employee_welcome": "Bienvenida",
+      "employee_registered": "Alta de empleado",
+      "employees_bulk_imported": "Importación masiva",
+      "qr_generated": "QR generado",
+      "badge_replaced": "QR reemplazado",
+      "badge_reported_lost": "QR extraviado",
+      "schedule_assigned": "Llamado de horario",
+      "schedule_updated": "Llamado modificado",
+      "schedule_replaced": "Reemplazo de llamado",
+      "schedule_confirmed": "Asistencia confirmada",
+      "employee_deactivated": "Baja de empleado",
+      "employee_purged": "Empleado eliminado",
+      "employee_updated": "Empleado actualizado",
+      "password_expiring": "Vencimiento de contraseña"
+    }
   }
 }

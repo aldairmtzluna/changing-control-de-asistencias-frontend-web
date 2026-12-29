@@ -1,8 +1,8 @@
 /**
- * Configuración de desarrollo.
+ * Configuración pública de desarrollo.
  *
- * En el contenedor, nginx reemplaza /config.js por un archivo generado con
- * las variables de entorno de Cloud Run. En desarrollo, este archivo deja la
- * configuración vacía para que Vite use los valores de .env.
+ * Este archivo no contiene credenciales. En el contenedor, nginx puede
+ * reemplazarlo por /config.js con la URL pública; la API key se inyecta
+ * únicamente en el proxy del servidor.
  */
 window.__CHANGING_CONFIG__ = {};

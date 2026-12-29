@@ -1,30 +1,14 @@
 /**
  * Cliente HTTP de la aplicación web.
  *
- * Todas las peticiones llevan las credenciales de servicio que exige el
- * backend (`x-api-key` y `user-agent`) y, cuando existe sesión, el token del
- * usuario en `Authorization`.
- *
- * En producción estas credenciales no deben viajar en el bundle: la app web
- * quedará detrás de un proxy que las inyecte. Por ahora se leen de variables
- * de entorno de Vite para no dejarlas escritas en el código.
- */
-
-/**
- * Configuración inyectada por vite.config.ts.
- *
- * No se usa `import.meta.env` porque Vite expande `$VAR` dentro de los valores
- * del .env, y la API key de este proyecto contiene un `$`. El config lee el
- * archivo sin procesarlo y define estas constantes con el valor exacto.
+ * El navegador no recibe la API key ni el JWT. La API key la inyecta el proxy
+ * (Vite en desarrollo, nginx en producción) y la sesión viaja en una cookie
+ * HttpOnly que el backend establece al iniciar sesión.
  */
 declare const __API_URL__: string;
-declare const __API_KEY__: string;
-declare const __API_USER_AGENT__: string;
 
 type RuntimeConfig = {
   apiUrl?: string;
-  apiKey?: string;
-  apiUserAgent?: string;
 };
 
 declare global {
@@ -33,17 +17,11 @@ declare global {
   }
 }
 
-// En el contenedor, nginx genera /config.js con las variables de Cloud Run.
-// En desarrollo, el archivo público está vacío y se usan las constantes de
-// Vite que vienen del .env local.
+// En el contenedor, nginx puede inyectar la URL pública en /config.js.
 const runtimeConfig =
   typeof window !== 'undefined' ? window.__CHANGING_CONFIG__ : undefined;
 
 const BASE_URL = runtimeConfig?.apiUrl || __API_URL__;
-const API_KEY = runtimeConfig?.apiKey || __API_KEY__;
-const USER_AGENT = runtimeConfig?.apiUserAgent || __API_USER_AGENT__;
-
-const TOKEN_KEY = 'changing.token';
 
 export type ApiErrorPayload = {
   code: string;
@@ -70,23 +48,6 @@ export class ApiError extends Error {
   }
 }
 
-export function getToken(): string | null {
-  try {
-    return localStorage.getItem(TOKEN_KEY);
-  } catch {
-    return null;
-  }
-}
-
-export function setToken(token: string | null): void {
-  try {
-    if (token) localStorage.setItem(TOKEN_KEY, token);
-    else localStorage.removeItem(TOKEN_KEY);
-  } catch {
-    // Sin persistencia; la sesión vive en memoria hasta recargar.
-  }
-}
-
 /** Idioma actual, para que el backend responda en el mismo. */
 function currentLangHeader(): string {
   try {
@@ -105,17 +66,9 @@ function currentLangHeader(): string {
  * como blob y la asistencia en vivo con `fetch` + ReadableStream.
  */
 function buildHeaders(extra?: HeadersInit): Record<string, string> {
-  const token = getToken();
-
   return {
     'Content-Type': 'application/json',
-    'x-api-key': API_KEY,
-    // El navegador prohíbe sobrescribir `user-agent`; Chrome lo ignora y
-    // envía el suyo. Por eso la credencial viaja en `x-user-agent` y el
-    // backend acepta cualquiera de las dos cabeceras.
-    'x-user-agent': USER_AGENT,
     'Accept-Language': currentLangHeader(),
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...(extra as Record<string, string> | undefined),
   };
 }
@@ -133,6 +86,7 @@ async function request<T>(
       ...init,
       signal: controller.signal,
       headers: buildHeaders(init.headers),
+      credentials: 'same-origin',
     });
 
     // 204 no trae cuerpo.
@@ -191,12 +145,8 @@ export async function apiUpload<T>(
 ): Promise<T> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
-  const token = getToken();
   const headers: Record<string, string> = {
-    'x-api-key': API_KEY,
-    'x-user-agent': USER_AGENT,
     'Accept-Language': currentLangHeader(),
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
 
   try {
@@ -205,6 +155,7 @@ export async function apiUpload<T>(
       body,
       signal: controller.signal,
       headers,
+      credentials: 'same-origin',
     });
 
     const payload = await response.json().catch(() => null);
@@ -232,7 +183,7 @@ export async function apiUpload<T>(
 
 /**
  * Descarga un recurso binario autenticado.
- * Se usa para el QR: una etiqueta <img src> no puede enviar `x-api-key`.
+ * La API key la inyecta el proxy; la cookie de sesión se envía automáticamente.
  */
 export async function apiBlob(path: string, timeoutMs = 20_000): Promise<Blob> {
   const controller = new AbortController();
@@ -243,6 +194,7 @@ export async function apiBlob(path: string, timeoutMs = 20_000): Promise<Blob> {
     const response = await fetch(target, {
       signal: controller.signal,
       headers: buildHeaders(),
+      credentials: 'same-origin',
     });
 
     if (!response.ok) {
@@ -279,6 +231,7 @@ export async function apiEventStream(
   const response = await fetch(`${BASE_URL}${path}`, {
     signal: options.signal,
     headers: buildHeaders({ Accept: 'text/event-stream' }),
+    credentials: 'same-origin',
   });
 
   if (!response.ok) {

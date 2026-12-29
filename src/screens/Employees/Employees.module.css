@@ -399,6 +399,7 @@
   border-bottom: 1px solid var(--c-border-soft);
   color: var(--c-text);
   white-space: nowrap;
+  vertical-align: middle;
 }
 
 .row {
@@ -460,15 +461,17 @@
   max-width: 190px;
   overflow: hidden;
   text-overflow: ellipsis;
-  vertical-align: bottom;
+  vertical-align: middle;
 }
 
 .actionsHeader {
   text-align: right !important;
+  vertical-align: middle;
 }
 
 .actionsCell {
   text-align: right;
+  vertical-align: middle;
 }
 
 .rowActions {
@@ -476,6 +479,8 @@
   align-items: center;
   justify-content: flex-end;
   gap: 5px;
+  min-height: 30px;
+  line-height: 1;
 }
 
 .iconAction,

@@ -4,9 +4,6 @@ steps:
   - 'build'
   - '-t'
   - 'northamerica-south1-docker.pkg.dev/changing-web/cloud-run-source-deploy/changing-frontend:latest'
-  - '--build-arg=VITE_API_URL=/api'
-  - '--build-arg=VITE_API_KEY=DDW)NHubr7%U$$ZOIQBUL))EJlkZcgDPfmT3yg.V'
-  - '--build-arg=VITE_API_USER_AGENT=CHG-MX-DBRN'
   - '.'
 
 - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
@@ -18,4 +15,5 @@ steps:
   - '--image=northamerica-south1-docker.pkg.dev/changing-web/cloud-run-source-deploy/changing-frontend:latest'
   - '--region=northamerica-south1'
   - '--allow-unauthenticated'
-  - '--set-env-vars=BACKEND_URL=https://changing-backend-576040738904.northamerica-south1.run.app,API_KEY=DDW)NHubr7%U$$ZOIQBUL))EJlkZcgDPfmT3yg.V,API_USER_AGENT=CHG-MX-DBRN'
+  - '--set-env-vars=BACKEND_URL=https://changing-backend-576040738904.northamerica-south1.run.app,API_USER_AGENT=CHG-MX-DBRN'
+  - '--set-secrets=API_KEY=API_KEY_SECRET:latest'

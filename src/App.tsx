@@ -21,7 +21,6 @@ import {
   CodeHistoryPage,
   DepartmentsPage,
   KiosksPage,
-  NotificationsPage,
   PositionsPage,
   RolesPage,
   UsersPage,
@@ -34,9 +33,12 @@ import {
   resolveAdminFallback,
 } from './screens/Admin/adminModules';
 import type { AdminModuleKey } from './screens/Admin/adminNavigation';
+import { ChangePassword } from './screens/ChangePassword/ChangePassword';
 import { Employees } from './screens/Employees/Employees';
+import { EmployeePortal } from './screens/EmployeePortal/EmployeePortal';
 import { Home } from './screens/Home/Home';
 import { Login } from './screens/Login/Login';
+import { NotificationsPage } from './screens/Notifications/NotificationsPage';
 
 function LoadingGate() {
   return (
@@ -64,19 +66,43 @@ function LoadingGate() {
   );
 }
 
+function needsPasswordChange(user: ReturnType<typeof useSession>['user']): boolean {
+  return Boolean(user?.must_change_password || user?.password_expired);
+}
+
 function RequireSession({ children }: { children: ReactNode }) {
-  const { state } = useSession();
+  const { state, user } = useSession();
+  const location = useLocation();
 
   if (state === 'loading') return <LoadingGate />;
   if (state === 'anonymous') return <Navigate to="/login" replace />;
+  if (needsPasswordChange(user) && location.pathname !== '/change-password') {
+    return <Navigate to="/change-password" replace />;
+  }
   return <>{children}</>;
 }
 
+function RoleHome() {
+  const { user } = useSession();
+  return user?.role.slug === 'employee' ? (
+    <Navigate to="/my-space" replace />
+  ) : (
+    <Home />
+  );
+}
+
 function RedirectIfSession({ children }: { children: ReactNode }) {
-  const { state } = useSession();
+  const { state, user } = useSession();
 
   if (state === 'loading') return <LoadingGate />;
-  if (state === 'authenticated') return <Navigate to="/home" replace />;
+  if (state === 'authenticated') {
+    return (
+      <Navigate
+        to={needsPasswordChange(user) ? '/change-password' : '/home'}
+        replace
+      />
+    );
+  }
   return <>{children}</>;
 }
 
@@ -87,18 +113,24 @@ function ProtectedModule({
   moduleKey: AdminModuleKey;
   children: ReactNode;
 }) {
-  const { state } = useSession();
+  const { state, user } = useSession();
   const { ready, isEnabled, isSuperAdmin } = useAdminModules();
   const location = useLocation();
+  const isEmployee = user?.role.slug === 'employee';
 
-  const allowed =
-    moduleKey === 'superadmin'
+  const allowed = isEmployee
+    ? moduleKey === 'employee-portal'
+    : moduleKey === 'employee-portal'
       ? isSuperAdmin
-      : isSuperAdmin || isEnabled(moduleKey);
+      : moduleKey === 'superadmin'
+        ? isSuperAdmin
+        : isSuperAdmin || isEnabled(moduleKey);
 
   const isAllowedPath = (path: string): boolean => {
     const key = moduleKeyForPath(path);
     if (!key) return false;
+    if (isEmployee) return key === 'employee-portal';
+    if (key === 'employee-portal') return isSuperAdmin;
     if (key === 'home') return true;
     if (key === 'superadmin') return isSuperAdmin;
     return isSuperAdmin || isEnabled(key);
@@ -117,10 +149,14 @@ function ProtectedModule({
   if (!allowed) {
     return (
       <Navigate
-        to={resolveAdminFallback(
-          `${location.pathname}${location.search}`,
-          isAllowedPath,
-        )}
+        to={
+          isEmployee
+            ? '/my-space'
+            : resolveAdminFallback(
+                `${location.pathname}${location.search}`,
+                isAllowedPath,
+              )
+        }
         replace
       />
     );
@@ -144,7 +180,25 @@ export function AppRoutes() {
         path="/home"
         element={
           <RequireSession>
-            <Home />
+            <RoleHome />
+          </RequireSession>
+        }
+      />
+      <Route
+        path="/change-password"
+        element={
+          <RequireSession>
+            <ChangePassword />
+          </RequireSession>
+        }
+      />
+      <Route
+        path="/my-space"
+        element={
+          <RequireSession>
+            <ProtectedModule moduleKey="employee-portal">
+              <EmployeePortal />
+            </ProtectedModule>
           </RequireSession>
         }
       />

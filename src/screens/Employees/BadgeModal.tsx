@@ -30,7 +30,11 @@ import {
 } from '../../components/icons/Icons';
 import { Modal } from '../../components/modal/Modal';
 import { useI18n } from '../../i18n/I18nProvider';
-import { buildBadgePrintHtml } from './badgePrint';
+import {
+  blobToDataUrl,
+  buildSingleQrPdf,
+  fetchLogoDataUrl,
+} from './qrPdf';
 import { formatDateTime } from './employeeUtils';
 import styles from './Employees.module.css';
 import ui from './EmployeesUi.module.css';
@@ -50,6 +54,7 @@ export function BadgeModal({ employee, onClose }: BadgeModalProps) {
   const [qrUrl, setQrUrl] = useState<string | null>(null);
   const [qrLoading, setQrLoading] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
+  const [printing, setPrinting] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -81,14 +86,12 @@ export function BadgeModal({ employee, onClose }: BadgeModalProps) {
     }
 
     let active = true;
-    let objectUrl: string | null = null;
     setQrLoading(true);
 
     getQrImage(employee.uuid)
-      .then((blob) => {
-        if (!active) return;
-        objectUrl = URL.createObjectURL(blob);
-        setQrUrl(objectUrl);
+      .then(async (blob) => {
+        const dataUrl = await blobToDataUrl(blob);
+        if (active) setQrUrl(dataUrl);
       })
       .catch(() => {
         if (active) setQrUrl(null);
@@ -99,7 +102,6 @@ export function BadgeModal({ employee, onClose }: BadgeModalProps) {
 
     return () => {
       active = false;
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
   }, [employee.uuid, qrCode]);
 
@@ -151,55 +153,38 @@ export function BadgeModal({ employee, onClose }: BadgeModalProps) {
     }
   }
 
-  function printCredential() {
-    if (!qrUrl || !badge) return;
+  async function printCredential() {
+    if (!qrUrl || !badge || printing) return;
 
-    const printable = window.open('', '_blank', 'width=760,height=920');
-    if (!printable) {
-      void alert.alert({
-        tone: 'warning',
+    setPrinting(true);
+    try {
+      const logoDataUrl = await fetchLogoDataUrl();
+      const doc = await buildSingleQrPdf({
+        employee: {
+          uuid: employee.uuid,
+          employee_number: badge.employee.employee_number,
+          first_name: badge.employee.first_name,
+          last_name: badge.employee.last_name,
+        },
+        qrDataUrl: qrUrl,
+        logoDataUrl,
+        format: 'letter',
+      });
+      const suffix = String(
+        badge.employee.employee_number || employee.employee_number || employee.uuid,
+      ).replace(/[^A-Za-z0-9_-]+/g, '_');
+      doc.save(`codigo_qr_${suffix}.pdf`);
+    } catch {
+      await alert.alert({
+        tone: 'error',
         title: t('employees.errors.title'),
-        text: t('employees.badge.print_blocked'),
+        text: t('employees.qr_print.error_text'),
         acceptLabel: t('alert.accept'),
         autoCloseMs: 0,
       });
-      return;
+    } finally {
+      setPrinting(false);
     }
-
-    const locale = lang === 'en' ? 'en-US' : 'es-MX';
-    const generatedDate = new Intl.DateTimeFormat(locale, {
-      day: '2-digit',
-      month: 'long',
-      year: 'numeric',
-    }).format(new Date());
-    const logoUrl = new URL('/changing-logo.png', window.location.origin).href;
-
-    const html = buildBadgePrintHtml({
-      lang,
-      title: t('employees.badge.print_title', { name }),
-      name,
-      position: badge.employee.position,
-      department: badge.employee.department,
-      employeeNumber: badge.employee.employee_number,
-      employeeCode: badge.employee.employee_code,
-      status: badge.status,
-      statusLabel: t('employees.badge.status.' + badge.status),
-      subtitle: t('employees.badge.print_subtitle'),
-      credentialLabel: t('employees.badge.print_credential'),
-      validNote: t('employees.badge.print_valid'),
-      footer: t('employees.badge.print_footer'),
-      numberLabel: t('employees.badge.employee_number'),
-      codeLabel: t('employees.badge.code'),
-      qrUrl,
-      qrAlt: t('employees.badge.qr_alt', { name }),
-      generatedDate,
-      logoUrl,
-    });
-
-    printable.document.open();
-    printable.document.write(html);
-    printable.document.close();
-    printable.focus();
   }
 
   function eventLabel(type: string): string {
@@ -395,11 +380,13 @@ export function BadgeModal({ employee, onClose }: BadgeModalProps) {
                 <button
                   type="button"
                   className={ui.buttonGhost}
-                  onClick={printCredential}
-                  disabled={!qrUrl}
+                  onClick={() => void printCredential()}
+                  disabled={!qrUrl || printing}
                 >
                   <IconPrinter size={15} />
-                  {t('employees.badge.print_pdf')}
+                  {printing
+                    ? t('employees.qr_print.generating')
+                    : t('employees.badge.print_pdf')}
                 </button>
               </div>
 

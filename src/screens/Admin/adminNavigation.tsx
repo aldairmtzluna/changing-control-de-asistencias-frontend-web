@@ -18,6 +18,7 @@ import {
 
 export type AdminModuleKey =
   | 'home'
+  | 'employee-portal'
   | 'employees'
   | 'schedules'
   | 'attendance'
@@ -56,6 +57,13 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
         labelKey: 'admin.nav.dashboard',
         descriptionKey: 'admin.modules.dashboard.description',
         icon: IconHome,
+      },
+      {
+        key: 'employee-portal',
+        path: '/my-space',
+        labelKey: 'admin.nav.employeePortal',
+        descriptionKey: 'admin.modules.employeePortal.description',
+        icon: IconQr,
       },
       {
         key: 'employees',

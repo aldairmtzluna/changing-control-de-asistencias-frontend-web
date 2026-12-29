@@ -71,6 +71,7 @@ export function Home() {
 
   const moduleItems = ADMIN_NAV_ITEMS.filter((item) => {
     if (item.key === 'home') return false;
+    if (item.key === 'employee-portal') return isSuperAdmin;
     if (item.key === 'superadmin') return isSuperAdmin;
     if (!modulesReady) return false;
     return isSuperAdmin || isEnabled(item.key);
@@ -199,7 +200,7 @@ export function Home() {
 
     if (!confirmed) return;
 
-    logout();
+    await logout();
     navigate('/login', { replace: true });
   };
 

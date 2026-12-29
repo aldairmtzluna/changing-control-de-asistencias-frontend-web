@@ -155,6 +155,8 @@ type DetailState = {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^[+()\d\s.-]{7,30}$/;
+const PASSWORD_STRONG_RE =
+  /^(?=.*[a-záéíóúüñ])(?=.*[A-ZÁÉÍÓÚÜÑ])(?=.*\d)(?=.*[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9\s]).{8,128}$/;
 
 function emptyValues(fields: AdminField[]): Record<string, string> {
   return Object.fromEntries(fields.map((field) => [field.key, '']));
@@ -370,7 +372,8 @@ export function ResourcePage({
     const errors: Record<string, string> = {};
 
     for (const field of config.fields) {
-      const value = (values[field.key] ?? '').trim();
+      const rawValue = values[field.key] ?? '';
+      const value = field.type === 'password' ? rawValue : rawValue.trim();
       const required = field.required || (mode === 'create' && field.requiredOnCreate);
 
       if (required && !value) {
@@ -399,8 +402,8 @@ export function ResourcePage({
       if (field.maxLength && value.length > field.maxLength) {
         errors[field.key] = t('admin.form.too_long', { max: field.maxLength });
       }
-      if (field.type === 'password' && value.length < 8) {
-        errors[field.key] = t('admin.form.password_short');
+      if (field.type === 'password' && !PASSWORD_STRONG_RE.test(value)) {
+        errors[field.key] = t('admin.form.password_weak');
       }
     }
 
@@ -413,7 +416,8 @@ export function ResourcePage({
 
     return Object.fromEntries(
       config.fields.map((field) => {
-        const raw = (values[field.key] ?? '').trim();
+        const stored = values[field.key] ?? '';
+        const raw = field.type === 'password' ? stored : stored.trim();
         if (raw === '') return [field.key, null];
         if (field.type === 'number' || field.numeric) return [field.key, Number(raw)];
         return [field.key, raw];
