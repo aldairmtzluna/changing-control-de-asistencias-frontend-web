@@ -57,6 +57,7 @@ export function EmployeeDetailModal({ employee, onClose }: EmployeeDetailModalPr
     },
     { label: t('employees.detail.rfc'), value: detail?.rfc ?? '—' },
     { label: t('employees.detail.curp'), value: detail?.curp ?? '—' },
+    { label: t('employees.detail.imss'), value: detail?.imss_number ?? '—' },
     { label: t('employees.detail.email'), value: detail?.email ?? '—' },
     { label: t('employees.detail.phone'), value: detail?.phone ?? '—' },
     { label: t('employees.detail.position'), value: detail?.position_name ?? '—' },
