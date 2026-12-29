@@ -15,7 +15,11 @@ import {
   purgeEmployee,
   reactivateEmployee,
 } from '../../api/employees';
-import type { Employee, EmployeeListMeta, Position } from '../../api/employees';
+import type {
+  Employee,
+  EmployeeListMeta,
+  Position,
+} from '../../api/employees';
 import { ApiError } from '../../api/client';
 import { useAlert } from '../../components/alert/AlertProvider';
 import {
@@ -80,9 +84,9 @@ type EmployeeSortKey =
   | 'employee_number'
   | 'first_name'
   | 'last_name'
-  | 'email'
-  | 'phone'
-  | 'position_name';
+  | 'rfc'
+  | 'curp'
+  | 'imss_number';
 
 type EmployeeSort = {
   key: EmployeeSortKey;
@@ -519,36 +523,36 @@ export function Employees() {
                     </th>
                     <th
                       aria-sort={
-                        sort.key === 'email'
+                        sort.key === 'rfc'
                           ? sort.direction === 'asc'
                             ? 'ascending'
                             : 'descending'
                           : 'none'
                       }
                     >
-                      {sortHeader(t('employees.table.email'), 'email')}
+                      {sortHeader(t('employees.table.rfc'), 'rfc')}
                     </th>
                     <th
                       aria-sort={
-                        sort.key === 'phone'
+                        sort.key === 'curp'
                           ? sort.direction === 'asc'
                             ? 'ascending'
                             : 'descending'
                           : 'none'
                       }
                     >
-                      {sortHeader(t('employees.table.phone'), 'phone')}
+                      {sortHeader(t('employees.table.curp'), 'curp')}
                     </th>
                     <th
                       aria-sort={
-                        sort.key === 'position_name'
+                        sort.key === 'imss_number'
                           ? sort.direction === 'asc'
                             ? 'ascending'
                             : 'descending'
                           : 'none'
                       }
                     >
-                      {sortHeader(t('employees.table.position'), 'position_name')}
+                      {sortHeader(t('employees.table.imss'), 'imss_number')}
                     </th>
                     <th className={styles.actionsHeader}>
                       {t('employees.table.actions')}
@@ -575,13 +579,9 @@ export function Employees() {
                         </div>
                       </td>
                       <td>{employee.last_name}</td>
-                      <td className={styles.mutedCell}>{employee.email ?? '—'}</td>
-                      <td className={styles.mutedCell}>{employee.phone ?? '—'}</td>
-                      <td>
-                        <span className={styles.positionName}>
-                          {employee.position_name ?? '—'}
-                        </span>
-                      </td>
+                      <td className={styles.mutedCell}>{employee.rfc ?? '—'}</td>
+                      <td className={styles.mutedCell}>{employee.curp ?? '—'}</td>
+                      <td className={styles.mutedCell}>{employee.imss_number ?? '—'}</td>
                       <td className={styles.actionsCell}>
                         {employee.status ? (
                           <div className={styles.rowActions}>

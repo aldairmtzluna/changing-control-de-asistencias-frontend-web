@@ -8,15 +8,13 @@ set -eu
 # 1. Generar config.js
 cat > /tmp/changing-config.js <<EOF
 window.__CHANGING_CONFIG__ = {
-  apiUrl: "${API_URL:-}",
-  apiKey: "${API_KEY}",
-  apiUserAgent: "${API_USER_AGENT}"
+  apiUrl: "${API_URL:-}"
 };
 EOF
 
-# 2. Reemplazar las variables en la configuración de Nginx (PORT y BACKEND_URL)
+# 2. Reemplazar las variables en la configuración de Nginx (URL y credenciales internas)
 export PORT="${PORT:-8080}"
-envsubst '${PORT} ${BACKEND_URL}' < /etc/nginx/templates/default.conf.template > /etc/nginx/conf.d/default.conf
+envsubst '${PORT} ${BACKEND_URL} ${API_KEY} ${API_USER_AGENT}' < /etc/nginx/templates/default.conf.template > /etc/nginx/conf.d/default.conf
 
 # 3. Arrancar Nginx
 exec /docker-entrypoint.sh "$@"

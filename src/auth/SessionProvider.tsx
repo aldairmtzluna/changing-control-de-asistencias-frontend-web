@@ -1,8 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
-import { getToken, setToken } from '../api/client';
-import { login as loginRequest, me as meRequest } from '../api/auth';
+import {
+  login as loginRequest,
+  logout as logoutRequest,
+  me as meRequest,
+} from '../api/auth';
 import type { SessionUser } from '../api/auth';
 import { useAlert } from '../components/alert/AlertProvider';
 import { useI18n } from '../i18n/I18nProvider';
@@ -16,8 +19,10 @@ type SessionValue = {
   user: SessionUser | null;
   /** Momento en que caduca la sesión, o null si no hay sesión. */
   expiresAt: number | null;
-  login: (identifier: string, password: string) => Promise<void>;
-  logout: (options?: { silent?: boolean }) => void;
+  login: (identifier: string, password: string) => Promise<SessionUser>;
+  logout: (options?: { silent?: boolean }) => Promise<void>;
+  /** Vuelve a consultar la sesión contra el backend. */
+  refresh: () => Promise<SessionUser | null>;
 };
 
 const SessionContext = createContext<SessionValue | null>(null);
@@ -54,27 +59,29 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const expiredShown = useRef(false);
 
   const clear = useCallback(() => {
-    setToken(null);
     writeExpiry(null);
     setUser(null);
     setExpiresAt(null);
     setState('anonymous');
     try {
+      // Limpia el token de versiones anteriores que quedó en localStorage.
+      localStorage.removeItem('changing.token');
       sessionStorage.removeItem('changing.admin.lastPath');
     } catch {
       // Sin persistencia: no hay ruta previa que limpiar.
     }
   }, []);
 
-  // Al arrancar se valida el token contra el backend y se comprueba que la
-  // sesión no haya caducado mientras la pestaña estaba cerrada.
+  // La cookie HttpOnly no se puede leer desde JavaScript; la sesión se valida
+  // siempre contra el backend.
   useEffect(() => {
     let active = true;
 
-    const token = getToken();
-    if (!token) {
-      setState('anonymous');
-      return;
+    try {
+      // Elimina tokens de sesiones antiguas guardados antes de usar cookies.
+      localStorage.removeItem('changing.token');
+    } catch {
+      // Sin persistencia: no hay nada que limpiar.
     }
 
     const stored = readExpiry();
@@ -137,13 +144,24 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     const result = await loginRequest(identifier, password);
     const expiry = new Date(result.expires_at).getTime();
 
-    setToken(result.token);
     writeExpiry(expiry);
 
     expiredShown.current = false;
     setUser(result.user);
     setExpiresAt(expiry);
     setState('authenticated');
+    return result.user;
+  }, []);
+
+  const refresh = useCallback(async () => {
+    try {
+      const sessionUser = await meRequest();
+      setUser(sessionUser);
+      setState('authenticated');
+      return sessionUser;
+    } catch {
+      return null;
+    }
   }, []);
 
   /**
@@ -153,19 +171,18 @@ export function SessionProvider({ children }: { children: ReactNode }) {
    * tiene sentido preguntar nada.
    */
   const logout = useCallback(
-    (options?: { silent?: boolean }) => {
+    async (_options?: { silent?: boolean }) => {
+      // Primero invalida la cookie en el backend y después limpia el estado
+      // local, para que un logout no deje una sesión reutilizable.
+      await logoutRequest().catch(() => undefined);
       clear();
-      if (!options?.silent) {
-        // El aviso de despedida lo muestra quien llama, para poder encadenarlo
-        // con la navegación.
-      }
     },
     [clear],
   );
 
   const value = useMemo(
-    () => ({ state, user, expiresAt, login, logout }),
-    [state, user, expiresAt, login, logout],
+    () => ({ state, user, expiresAt, login, logout, refresh }),
+    [state, user, expiresAt, login, logout, refresh],
   );
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;

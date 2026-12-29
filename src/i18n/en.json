@@ -32,7 +32,8 @@
         "operation": "Operations",
         "audit": "Audit"
       },
-      "superadmin": "Super administrator"
+      "superadmin": "Super administrator",
+      "employeePortal": "Employee portal"
     },
     "modules": {
       "title": "Administrative modules",
@@ -97,6 +98,11 @@
         "title": "Module control",
         "subtitle": "Turn administrative panel modules on or off.",
         "description": "Panel modules and access."
+      },
+      "employeePortal": {
+        "title": "Employee portal",
+        "subtitle": "View an employee's scans, notifications and QR badge.",
+        "description": "Employee scans, notices and badge."
       }
     },
     "actions": {
@@ -159,10 +165,14 @@
       "phone_invalid": "Enter a valid phone number",
       "url_invalid": "Enter a valid URL",
       "too_long": "Up to {max} characters",
-      "password_short": "Password must be at least 8 characters"
+      "password_short": "Password must be at least 8 characters",
+      "password_weak": "Password must be at least 8 characters and include an uppercase letter, a lowercase letter, a number and a special character"
     },
     "help": {
-      "password_edit": "Leave it blank to keep the current password."
+      "password_edit": "Leave it blank to keep the current password.",
+      "password_policy": "At least 8 characters with uppercase, lowercase, number and special character. When editing, leave blank to keep the current password.",
+      "email_optional": "Optional. You can leave this field empty.",
+      "employee_link": "Optional. A user can only have one linked employee; leave empty if not applicable."
     },
     "confirm": {
       "create_title": "Create record in {module}?",
@@ -202,6 +212,7 @@
       "last_name": "Last name",
       "user": "User",
       "username": "Username",
+      "employee_link": "Linked employee",
       "email": "Email address",
       "phone": "Phone",
       "photo_url": "Photo URL",
@@ -408,7 +419,7 @@
     "subtitle": "Manage your staff, their schedules and attendance.",
     "back_home": "Back to dashboard",
     "new_employee": "New employee",
-    "search_placeholder": "Search by name, number, email or position…",
+    "search_placeholder": "Search by name, number, RFC, CURP or position…",
     "loading": "Loading employees…",
     "tabs": {
       "active": "Active",
@@ -424,9 +435,12 @@
       "last_name": "Last name",
       "email": "Email",
       "phone": "Phone",
+      "rfc": "RFC",
+      "curp": "CURP",
       "position": "Position",
       "actions": "Actions",
-      "sort_by": "Sort by {column}"
+      "sort_by": "Sort by {column}",
+      "imss": "IMSS no."
     },
     "no_value": "—",
     "actions": {
@@ -466,7 +480,8 @@
       "badge_active": "Active",
       "badge_lost": "Reported as lost",
       "no_supervisor": "No supervisor",
-      "close": "Close"
+      "close": "Close",
+      "imss": "IMSS no."
     },
     "form": {
       "create_title": "New employee",
@@ -480,11 +495,14 @@
       "rfc_placeholder": "E.g. ABCD010101XXX",
       "curp": "CURP",
       "curp_placeholder": "E.g. ABCD010101HDFRRN01",
-      "email": "Email address",
+      "email": "Email address (optional)",
       "phone": "Phone (optional)",
       "position": "Position",
       "position_placeholder": "Select a position",
       "hire_date": "Hire date (optional)",
+      "hire_date_auto": "Hire date (automatic)",
+      "extra_note": "Extra position: positions ending in \"Extra\" do not create a user account and do not require RFC, CURP, email, or phone. The hire date is set to the current date.",
+      "user_auto_help": "When the employee is registered, a user account with the Employee role will be created automatically; the initial password will be the username.",
       "cancel": "Cancel",
       "save": "Save employee",
       "saving": "Saving…",
@@ -497,7 +515,13 @@
       "phone_invalid": "Enter a valid phone number",
       "position_required": "Select a position",
       "number_too_long": "Up to 30 characters",
-      "name_too_long": "Up to 80 characters"
+      "name_too_long": "Up to 80 characters",
+      "user": "User account (optional)",
+      "user_placeholder": "No linked account",
+      "user_help": "Link this employee to an account so they can access My space.",
+      "imss": "Social Security Number (IMSS)",
+      "imss_placeholder": "Optional, up to 20 characters",
+      "imss_too_long": "At most 20 characters"
     },
     "confirm": {
       "deactivate_title": "Deactivate {name}?",
@@ -544,7 +568,10 @@
       "employee_number_duplicate": "An employee with that number already exists.",
       "position_not_found": "The position is no longer available.",
       "inactive": "The employee is inactive. Reactivate them to continue.",
-      "unknown": "An unexpected error occurred. Please try again."
+      "unknown": "An unexpected error occurred. Please try again.",
+      "user_invalid": "The selected user account is invalid.",
+      "user_not_found": "The selected user account does not exist or is inactive.",
+      "user_already_linked": "That user account is already linked to another employee."
     },
     "schedules": {
       "title": "Schedules for {name}",
@@ -741,7 +768,7 @@
       "title": "Bulk employee import",
       "subtitle": "Upload the Excel template to register several employees with their QR activated.",
       "template_title": "Official template",
-      "template_hint": "Download the template, enter one employee per row and upload it again.",
+      "template_hint": "Download the template, fill in one row per employee (IMSS number optional), and upload it again.",
       "download_template": "Download Excel template",
       "downloading": "Downloading…",
       "drop_title": "Select or drag your Excel file",
@@ -753,10 +780,10 @@
       "submit": "Import employees",
       "submitting": "Importing…",
       "confirm_title": "Import employees from {filename}?",
-      "confirm_text": "The employees in the file will be created, their code will be generated and their QR will be activated automatically. If there are errors, no rows will be imported.",
+      "confirm_text": "Employees in the file will be created in the Stage Hand position with an Employee user account and an active QR code. Employee numbers are generated automatically. If there are errors, no rows will be imported.",
       "confirm_accept": "Import",
       "success_title": "Import completed",
-      "success_text": "{count} employees were imported and their QR codes are active.",
+      "success_text": "{count} employees were imported; their accounts and QR codes are active.",
       "error_title": "The import could not be completed",
       "rows_title": "Errors found:",
       "row_label": "Row {row}",
@@ -775,7 +802,8 @@
         "lastName": "Last name",
         "rfc": "RFC",
         "curp": "CURP",
-        "hireDate": "Hire date"
+        "hireDate": "Hire date",
+        "imssNumber": "IMSS no."
       },
       "cells_summary": "Cells with errors: {cells}."
     },
@@ -897,5 +925,176 @@
     "previous_year": "Previous year",
     "next_year": "Next year",
     "time": "Time"
+  },
+  "employeePortal": {
+    "nav_label": "My space",
+    "eyebrow": "Employee portal",
+    "title": "My space",
+    "admin_title": "Employee portal",
+    "subtitle": "View your scans, notifications and QR badge.",
+    "admin_subtitle": "Select an employee to manage their scans, notifications and QR badge.",
+    "sidebar_text": "Your personal attendance, notifications and badge.",
+    "loading": "Loading your space…",
+    "no_profile": "Your account is not linked to an active employee. Contact an administrator.",
+    "select_employee": "Employee",
+    "select_employee_placeholder": "Select an employee",
+    "errors": {
+      "title": "Action could not be completed",
+      "load": "Could not load the information.",
+      "badge": "Could not update the badge.",
+      "notification": "Could not complete the notification action."
+    },
+    "cards": {
+      "employee": "Employee",
+      "scans": "Scans",
+      "late": "{count} late",
+      "notifications": "Unread",
+      "unread": "pending notifications",
+      "badge": "Badge"
+    },
+    "tabs": {
+      "scans": "My scans",
+      "notifications": "Notifications",
+      "badge": "My QR badge"
+    },
+    "scans": {
+      "title": "My scans",
+      "subtitle": "History of scans registered at the kiosks.",
+      "count": "{count} records",
+      "empty": "You have no scans yet.",
+      "date": "Date and time",
+      "movement": "Movement",
+      "status": "Status",
+      "kiosk": "Kiosk",
+      "notes": "Notes"
+    },
+    "notifications": {
+      "title": "Received notifications",
+      "subtitle": "Notices sent to your account.",
+      "mark_all": "Mark all as read",
+      "create_title": "Send notification to employee",
+      "title_placeholder": "Notification title",
+      "type_placeholder": "Type (general, notice, etc.)",
+      "body_placeholder": "Write the message…",
+      "send": "Send notification",
+      "sending": "Sending…",
+      "no_user": "This employee has no linked user account.",
+      "empty": "You have no notifications right now.",
+      "read": "Read",
+      "mark_read": "Mark as read",
+      "sent_title": "Notification sent",
+      "sent_text": "The notice was sent to the selected employee."
+    },
+    "badge": {
+      "title": "My QR badge",
+      "subtitle": "View your code, report it if lost and request a new one.",
+      "status_pending": "Pending issue",
+      "status_active": "Active",
+      "status_lost": "Reported lost",
+      "qr_alt": "Employee QR code",
+      "no_qr": "QR unavailable",
+      "code": "Badge code",
+      "no_position": "No position assigned",
+      "status_label": "Status",
+      "issue_count": "Issues",
+      "last_issued": "Last issued",
+      "reported_lost": "Reported lost",
+      "report_lost": "Report QR as lost",
+      "request_replacement": "Request new QR",
+      "pending_help": "Your badge has not been issued yet. Contact an administrator.",
+      "history": "Badge history",
+      "confirm_lost_title": "Report your QR as lost?",
+      "confirm_lost_text": "The current code will be marked as lost and you can request a replacement.",
+      "confirm_lost_accept": "Report lost",
+      "lost_success_title": "QR reported as lost",
+      "lost_success_text": "You can now request a new QR code.",
+      "confirm_replace_title": "Request a new QR?",
+      "confirm_replace_text": "A new code will be generated and the previous code will stop working.",
+      "confirm_replace_accept": "Request new QR",
+      "replace_success_title": "New QR generated",
+      "replace_success_text": "Your badge now has a new code."
+    }
+  },
+  "changePassword": {
+    "eyebrow": "Account security",
+    "eyebrow_forced": "Required update",
+    "title": "Change password",
+    "title_forced": "Update your password",
+    "subtitle_optional": "Choose a new password that meets the security policy.",
+    "subtitle_first": "You are using an automatically generated initial password. For security, you must change it before continuing.",
+    "subtitle_expired": "Your password reached its 60-day validity. You must update it to continue.",
+    "expires_at": "Your password expires on {date}.",
+    "current": "Current password",
+    "new": "New password",
+    "confirm": "Confirm new password",
+    "current_required": "Enter your current password",
+    "new_required": "Enter your new password",
+    "confirm_required": "Confirm your new password",
+    "policy": "Password must be at least 8 characters and include an uppercase letter, a lowercase letter, a number and a special character",
+    "mismatch": "Passwords do not match",
+    "same_as_current": "The new password must be different from the current one",
+    "current_incorrect": "The current password is incorrect",
+    "show_password": "Show passwords",
+    "submit": "Update password",
+    "submitting": "Updating…",
+    "success_title": "Password updated",
+    "success_text": "Your password was updated successfully.",
+    "error_title": "The password could not be updated",
+    "error_text": "An error occurred while updating the password. Please try again.",
+    "login_notice": "You must update your password to continue.",
+    "policy_title": "Password requirements",
+    "rule_length": "At least 8 characters",
+    "rule_uppercase": "One uppercase letter",
+    "rule_lowercase": "One lowercase letter",
+    "rule_number": "One number",
+    "rule_special": "One special character"
+  },
+  "notifications": {
+    "eyebrow": "Notification center",
+    "title": "Notifications",
+    "subtitle": "Automatically generated notices for employee activity, schedules and badges.",
+    "unread_count": "unread notifications",
+    "loading": "Loading notifications…",
+    "empty": "You have no notifications right now.",
+    "mark_read": "Mark as read",
+    "update_password": "Update password",
+    "update_password_title": "Update your password",
+    "update_password_text": "Change your password now so you do not lose access.",
+    "confirm_attendance": "Confirm attendance",
+    "confirm_attendance_title": "Confirm your attendance for the call",
+    "confirm_attendance_text": "Turn on the switch to confirm that you will attend the schedule call.",
+    "confirmed": "Attendance confirmed",
+    "pending_confirmation": "Pending confirmation",
+    "confirmed_at": "Confirmed on {date}",
+    "errors": {
+      "load": "Notifications could not be loaded."
+    },
+    "detail": {
+      "title": "Notification detail",
+      "subtitle": "Full information about the received notice.",
+      "close": "Close",
+      "type": "Type",
+      "date": "Date",
+      "status": "Status",
+      "read": "Read",
+      "unread": "Unread",
+      "attendance": "Call attendance"
+    },
+    "types": {
+      "employee_welcome": "Welcome",
+      "employee_registered": "Employee registered",
+      "employees_bulk_imported": "Bulk import",
+      "qr_generated": "QR generated",
+      "badge_replaced": "QR replaced",
+      "badge_reported_lost": "QR lost",
+      "schedule_assigned": "Schedule call",
+      "schedule_updated": "Schedule updated",
+      "schedule_replaced": "Schedule replacement",
+      "schedule_confirmed": "Attendance confirmed",
+      "employee_deactivated": "Employee deactivated",
+      "employee_purged": "Employee deleted",
+      "employee_updated": "Employee updated",
+      "password_expiring": "Password expiring"
+    }
   }
 }
