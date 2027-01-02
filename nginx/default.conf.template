@@ -22,7 +22,9 @@ server {
         add_header Cache-Control "no-store";
     }
 
-    location /api/ {
+    # ^~ evita que las rutas de API que terminan en .png/.jpg/etc. caigan en
+    # la regla de archivos estáticos y devuelvan 404 (por ejemplo el QR del gafete).
+    location ^~ /api/ {
         # Se conserva la ruta /api/ completa al reenviar al backend.
         proxy_pass ${BACKEND_URL};
         proxy_http_version 1.1;
